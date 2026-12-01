@@ -137,7 +137,7 @@
 
 @section('content')
     <div class="overview-hero">
-        <p class="page-kicker" style="margin-bottom:8px;">Mind Training Website</p>
+        <p class="page-kicker" style="margin-bottom:8px;">Dr. Anubha Patel Website</p>
         <h1>Overview</h1>
         <p>Track what is live on the website and jump into any content area from here.</p>
     </div>

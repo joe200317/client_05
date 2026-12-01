@@ -2,12 +2,12 @@
 <header class="site-header">
     <div class="nav-container">
 
-        <a href="{{ route('home') }}" class="brand" aria-label="Mind Training home">
+        <a href="{{ route('home') }}" class="brand" aria-label="Dr. Anubha Patel home">
             <img class="brand-icon" src="{{ asset('images/mind-training-lotus-mark.png') }}" alt="" width="43" height="43">
 
             <span class="brand-copy">
-                <strong>Mind Training</strong>
-                <small>Mind &amp; Memory Training</small>
+                <strong>Dr. Anubha Patel</strong>
+                <small>Holistic Wellness &amp; Life Transformation</small>
             </span>
         </a>
 
@@ -32,7 +32,7 @@
             <a href="{{ route('gallery') }}" class="nav-link{{ request()->routeIs('gallery') ? ' active' : '' }}" @if (request()->routeIs('gallery')) aria-current="page" @endif>Gallery</a>
             <a href="{{ route('contact') }}" class="nav-link{{ request()->routeIs('contact') ? ' active' : '' }}" @if (request()->routeIs('contact')) aria-current="page" @endif>Contact Us</a>
 
-            <a href="{{ route('contact') }}" class="btn btn-primary nav-cta">
+            <a href="{{ route('contact') }}" class="btn btn-primary nav-cta" data-open-session-modal>
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <rect x="4" y="6" width="16" height="14" rx="2"/>
                     <path d="M8 3v6m8-6v6M4 10h16"/>

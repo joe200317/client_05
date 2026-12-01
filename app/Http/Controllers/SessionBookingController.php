@@ -15,14 +15,17 @@ class SessionBookingController extends Controller
         $booking = SessionBooking::create([
             'name' => trim($validated['name']),
             'email' => strtolower(trim($validated['email'])),
+            'phone' => $validated['phone'],
             'program' => trim($validated['program']),
+            'preferred_date' => $validated['preferred_date'],
             'timing' => trim($validated['timing']),
+            'consultation_mode' => trim($validated['consultation_mode']),
             'message' => trim($validated['message']),
             'status' => 'new',
         ]);
 
         return response()->json([
-            'message' => 'Your session request has been submitted successfully.',
+            'message' => 'Your appointment request has been submitted successfully. Our team will connect with you shortly.',
             'booking_id' => $booking->id,
         ], 201);
     }

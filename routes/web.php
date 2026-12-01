@@ -22,6 +22,7 @@ Route::view('/about', 'pages.about')->name('about');
 Route::get('/programs', [ProgramController::class, 'index'])->name('programs');
 Route::get('/testimonials', [TestimonialController::class, 'index'])->name('testimonials');
 Route::get('/blogs', [BlogController::class, 'index'])->name('blogs');
+Route::get('/blogs/{blog}', [BlogController::class, 'show'])->name('blogs.show');
 Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery');
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])

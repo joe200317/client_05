@@ -1,41 +1,40 @@
 
 
-
 <section class="hero-section" aria-labelledby="hero-title">
     <x-home.leaf class="botanical-leaf--hero" />
     <div class="hero-container">
 
         <div class="hero-content">
-            <p class="hero-eyebrow"><span class="hero-eyebrow-mark" aria-hidden="true"></span> Practical Mind &amp; Memory Training</p>
+            <p class="hero-eyebrow"><span class="hero-eyebrow-mark" aria-hidden="true"></span> Awaken Your Inner Potential</p>
 
             <h1 id="hero-title">
-                Focus better.<br>
-                <span class="hero-title-accent">Grow with confidence.</span>
+                Discover Your Inner Power<br>
+                <span class="hero-title-accent">Transform Your Mind. Transform Your Life.</span>
             </h1>
 
             <p class="hero-description">
-                Practical training for stronger focus, memory and learning habits —
-                helping students, professionals and teams make room for meaningful growth.
+                Unlock your hidden potential, understand your emotions and discover a meaningful approach to health, wealth, career and relationships through conscious living.
+                Begin your life transformation journey with Dr. Anubha Patel.
             </p>
 
             <div class="hero-actions">
                 <a href="{{ route('programs') }}" class="btn btn-primary hero-primary-action">
-                    Explore Programs
+                    Explore Our Programs
                     <span aria-hidden="true">↗</span>
                 </a>
 
-                <a href="#training-approach" class="btn btn-outline hero-secondary-action">
-                    How Training Works
+                <a href="{{ route('contact') }}" class="btn btn-outline hero-secondary-action" data-open-session-modal>
+                    Book a Session
                 </a>
             </div>
 
-            <p class="hero-reassurance"><span aria-hidden="true">✳</span> Personal practice. Practical tools. Progress at your pace.</p>
+            <p class="hero-reassurance"><span aria-hidden="true">✳</span> Transform Your Life. Redefine Your Success.</p>
         </div>
 
         <div class="hero-image-wrapper">
             <img
-                src="{{ asset('images/mindfulness-hero.png') }}"
-                alt="Woman meditating among green plants in a peaceful wellness setting"
+                src="{{ asset('images/gallery-moment-meditation.png') }}"
+                alt="Peaceful wellness setting representing mindful living and inner transformation"
                 class="hero-image"
                 fetchpriority="high"
                 width="768"
@@ -43,7 +42,7 @@
             >
             <div class="hero-image-note">
                 <span class="hero-image-note-icon" aria-hidden="true">✳</span>
-                <span><strong>A moment to reset</strong><small>Focus · Memory · Growth</small></span>
+                <span><strong>Conscious living</strong><small>Awareness · Wellness · Purpose</small></span>
             </div>
         </div>
 

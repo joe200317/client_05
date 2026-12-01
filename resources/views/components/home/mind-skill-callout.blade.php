@@ -44,13 +44,13 @@
 
     <span class="mind-skill-image-card mind-skill-image-card--{{ $skill }}">
         @if($skill === 'focus')
-            <img src="{{ asset('images/mind-training-focus.jpg') }}" alt="">
+            <img src="{{ asset('images/gallery-moment-focus.jpg') }}" alt="">
         @elseif($skill === 'growth')
-            <img src="{{ asset('images/blogs-growth-reflection.webp') }}" alt="">
+            <img src="{{ asset('images/home-blogs-reflection.webp') }}" alt="">
         @elseif($skill === 'memory')
-            <img src="{{ asset('images/blogs-memory-conversation.png') }}" alt="">
+            <img src="{{ asset('images/home-memory-conversation.png') }}" alt="">
         @elseif($skill === 'learning')
-            <img src="{{ asset('images/testimonials-child-steps.jpe') }}" alt="">
+            <img src="{{ asset('images/home-learning-steps.jpg') }}" alt="">
         @endif
     </span>
 </div>

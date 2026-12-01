@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Participant Stories | Mind Training')
+@section('title', 'Dr. Anubha Patel Reviews | Real Experiences & Meaningful Transformations')
 
-@section('meta_description', 'Explore the kinds of growth participants may experience through mind training, from steadier focus to more confident learning.')
+@section('meta_description', 'Discover experiences from individuals who have participated in consultations, mindfulness sessions and life transformation programs with Dr. Anubha Patel.')
 
 @push('styles')
 @vite('resources/css/pages/testimonials.css')
@@ -18,12 +18,11 @@
 
         <div class="section-container testimonials-hero-grid">
             <div class="testimonials-hero-copy reveal">
-                <p class="section-kicker">Participant stories</p>
-                <h1>Every mind learns at its <span>own pace.</span></h1>
+                <p class="section-kicker">Real Experiences. Meaningful Transformations.</p>
+                <h1>Every individual has a <span>different journey.</span></h1>
                 <p>
-                    Growth is personal. These reflections share how learners notice
-                    change in focus, memory, confidence and everyday practice —
-                    in their own words, with permission.
+                    Some seek clarity during difficult times, while others wish to improve their confidence, relationships or professional life.
+                    Discover the experiences of individuals who have participated in our consultations, mindfulness sessions and life transformation programs.
                 </p>
                 <a href="#participant-reflections" class="btn btn-primary">
                     Explore reflections <span aria-hidden="true">↓</span>
@@ -34,10 +33,10 @@
                 <div class="testimonials-hero-photo">
                     <img
                         src="{{ asset('images/testimonials-hero.webp') }}"
-                        alt="A young learner reflecting beside books in a calm, green setting">
+                        alt="A calm setting representing personal growth and reflection">
                     <div class="testimonials-photo-caption">
                         <span aria-hidden="true">✦</span>
-                        <span><strong>One meaningful change</strong><small>can begin with a single practice</small></span>
+                        <span><strong>Shared with consent</strong><small>Genuine voices only</small></span>
                     </div>
                 </div>
 
@@ -53,43 +52,42 @@
         <div class="section-container journey-grid">
             <div class="journey-mosaic reveal">
                 <div class="journey-image journey-image--large">
-                    <img src="{{ asset('images/mind-training-focus.jpg') }}" alt="A child exploring nature through curiosity and focus">
+                    <img src="{{ asset('images/gallery-moment-focus.jpg') }}" alt="Moments of mindful learning and personal growth">
                 </div>
                 <div class="journey-image journey-image--small">
-                    <img src="{{ asset('images/testimonials-child-steps.jpe') }}" alt="A child taking confident steps forward">
+                    <img src="{{ asset('images/home-learning-steps.jpg') }}" alt="Taking confident steps forward in life">
                 </div>
                 <div class="journey-quote-card">
                     <span aria-hidden="true">“</span>
-                    <p>Every small practice adds another way to meet life with intention.</p>
+                    <p>Every meaningful transformation begins with a willingness to understand yourself.</p>
                 </div>
             </div>
 
             <div class="journey-copy reveal">
-                <p class="section-kicker">The shape of a journey</p>
-                <h2>Change does not need to be loud to be meaningful.</h2>
+                <p class="section-kicker">Stories of Personal Growth</p>
+                <h2>Explore how individuals develop greater self-awareness and emotional understanding.</h2>
                 <p>
-                    A useful mind-training journey might begin with awareness,
-                    move through guided practice and become a habit that feels natural
-                    in everyday life.
+                    Discover experiences across mindfulness, emotional wellness, professional growth and training programs —
+                    always shared with participant consent.
                 </p>
 
                 <ol class="journey-steps">
                     <li>
                         <span>01</span>
-                        <div><strong>Notice</strong>
-                            <p>Become aware of attention, memory or learning patterns.</p>
+                        <div><strong>Mindfulness and Emotional Wellness</strong>
+                            <p>Experiences from mindfulness and emotional wellness programs.</p>
                         </div>
                     </li>
                     <li>
                         <span>02</span>
-                        <div><strong>Practise</strong>
-                            <p>Try approachable tools with a clear purpose.</p>
+                        <div><strong>Professional and Career Growth</strong>
+                            <p>Feedback from career development and personal growth sessions.</p>
                         </div>
                     </li>
                     <li>
                         <span>03</span>
-                        <div><strong>Reflect</strong>
-                            <p>Keep what helps and shape a routine around it.</p>
+                        <div><strong>Workshops and Training Programs</strong>
+                            <p>Experiences from students, educators, professionals and organisations.</p>
                         </div>
                     </li>
                 </ol>
@@ -105,11 +103,10 @@
             <header class="reflections-heading reveal">
                 <div>
                     <p class="section-kicker">Participant reflections</p>
-                    <h2>Real voices, shared with care</h2>
+                    <h2>Genuine stories, shared with care</h2>
                 </div>
-                <p>Participant stories appear here with permission. We share the person’s own words without guessing, improving or inventing their experience.</p>
+                <p>We only publish written and video testimonials with participant consent. We do not invent stories or guarantee transformation outcomes.</p>
             </header>
-
 
             @if ($testimonials->isEmpty())
                 <div class="reflection-layout">
@@ -119,15 +116,15 @@
                         <div class="reflection-feature-mark" aria-hidden="true">“</div>
 
                         <p>
-                            Individual experiences will be shared here when participants
-                            choose to contribute their reflections.
+                            Genuine participant experiences will appear here once shared with consent.
+                            Your journey may encourage someone else to take their first step towards personal growth.
                         </p>
 
                         <div class="reflection-feature-footer">
                             <span></span>
                             <small>
-                                Participant name and context<br>
-                                will only appear with permission
+                                Have you attended a session?<br>
+                                We would love to hear about your experience.
                             </small>
                         </div>
                     </article>
@@ -135,16 +132,15 @@
                     <div class="reflection-aside reveal">
                         <div class="reflection-seal">
                             <span aria-hidden="true">✦</span>
-                            <strong>Respectful<br>storytelling</strong>
+                            <strong>Consent-first<br>storytelling</strong>
                         </div>
 
                         <p>
-                            We believe a learner’s story should remain personal,
-                            specific and honestly told.
+                            Share Your Experience — submit a reflection after a session, workshop or consultation with Dr. Anubha Patel.
                         </p>
 
-                        <a href="{{ route('programs') }}" class="text-link">
-                            Explore the learning paths
+                        <a href="{{ route('contact') }}" class="text-link">
+                            Submit Your Testimonial
                             <span aria-hidden="true">→</span>
                         </a>
                     </div>
@@ -177,9 +173,9 @@
                                         loading="lazy"
                                     >
                                 @else
-                                    <span class="reflection-card-avatar" aria-hidden="true">{{ $initials !== '' ? $initials : 'MT' }}</span>
+                                    <span class="reflection-card-avatar" aria-hidden="true">{{ $initials !== '' ? $initials : 'AP' }}</span>
                                 @endif
-                                <div>
+                                <div class="reflection-card-identity">
                                     <strong>{{ $testimonial->learner_name }}</strong>
                                     @if ($testimonial->program_or_role)
                                         <span>{{ $testimonial->program_or_role }}</span>
@@ -193,14 +189,14 @@
                         <article class="reflection-card reflection-card--coming reveal">
                             <div class="reflection-card-top">
                                 <span class="reflection-card-mark" aria-hidden="true">“</span>
-                                <span class="reflection-card-badge">Upcoming</span>
+                                <span class="reflection-card-badge">Share yours</span>
                             </div>
-                            <p class="reflection-card-quote">More client stories coming soon.</p>
+                            <p class="reflection-card-quote">Have you attended a session, workshop or consultation? We would love to hear about your experience.</p>
                             <div class="reflection-card-footer">
                                 <span class="reflection-card-avatar" aria-hidden="true">✦</span>
-                                <div>
-                                    <strong>Shared with care</strong>
-                                    <span>New reflections will appear here with permission</span>
+                                <div class="reflection-card-identity">
+                                    <strong>Submit Your Testimonial</strong>
+                                    <span><a href="{{ route('contact') }}">Connect with us</a></span>
                                 </div>
                             </div>
                         </article>
@@ -213,11 +209,11 @@
 </main>
 
 <x-layout.mind-training-cta
-    eyebrow="Your next step"
-    title="Your next step could be the start of a new story."
-    description="Explore how mind training can support everyday learning, focus and personal growth."
-    button-text="Explore programs"
-    :button-url="route('programs')" />
+    eyebrow="Begin your own journey"
+    title="Every meaningful transformation begins with a willingness to understand yourself."
+    description="Take the first step towards greater awareness, confidence and conscious living."
+    button-text="Book a Session"
+    :button-url="route('contact')" />
 
 <x-layout.footer />
 @endsection

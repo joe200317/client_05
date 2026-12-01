@@ -21,11 +21,22 @@
 
         <div class="session-modal__header">
             <p class="section-kicker">Book a Session</p>
-            <h2 id="sessionModalTitle">Reserve a calm space to begin</h2>
+            <h2 id="sessionModalTitle">Take Your First Step Towards Life Transformation</h2>
             <p>
-                Share your preferred program and timing. We’ll review your request and get back to you.
+                A personal consultation with Dr. Anubha Patel offers you an opportunity to explore your challenges, understand your patterns and identify practical steps towards personal growth.
             </p>
         </div>
+
+        @php
+            $consultationTypes = [
+                'Life Transformation Consultation',
+                'Mindfulness Consultation',
+                'Holistic Wellness Consultation',
+                'Occult and Spiritual Consultation',
+                'Career and Personal Growth Consultation',
+                'Relationship Wellness Consultation',
+            ];
+        @endphp
 
         <form
             class="session-modal__form"
@@ -39,7 +50,7 @@
             @csrf
             <div class="session-modal__row">
                 <div class="session-field">
-                    <label for="sessionName">Name</label>
+                    <label for="sessionName">Full Name</label>
                     <input
                         type="text"
                         id="sessionName"
@@ -52,7 +63,23 @@
                 </div>
 
                 <div class="session-field">
-                    <label for="sessionEmail">Email</label>
+                    <label for="sessionPhone">Mobile Number</label>
+                    <input
+                        type="tel"
+                        id="sessionPhone"
+                        name="phone"
+                        placeholder="10-digit mobile number"
+                        inputmode="numeric"
+                        maxlength="10"
+                        required
+                    >
+                    <small class="session-field__error" data-error-for="phone"></small>
+                </div>
+            </div>
+
+            <div class="session-modal__row">
+                <div class="session-field">
+                    <label for="sessionEmail">Email Address</label>
                     <input
                         type="email"
                         id="sessionEmail"
@@ -63,26 +90,41 @@
                     >
                     <small class="session-field__error" data-error-for="email"></small>
                 </div>
+
+                <div class="session-field">
+                    <label for="sessionProgram">Consultation Type</label>
+                    <select id="sessionProgram" name="program" class="session-select" data-theme-dropdown required>
+                        <option value="" selected disabled>Choose a consultation</option>
+                        @foreach ($consultationTypes as $consultationType)
+                            <option value="{{ $consultationType }}">{{ $consultationType }}</option>
+                        @endforeach
+                        @foreach (($bookingPrograms ?? collect()) as $bookingProgram)
+                            @if (! in_array($bookingProgram->title, $consultationTypes, true))
+                                <option value="{{ $bookingProgram->title }}">{{ $bookingProgram->title }}</option>
+                            @endif
+                        @endforeach
+                    </select>
+                    <small class="session-field__error" data-error-for="program"></small>
+                </div>
             </div>
 
             <div class="session-modal__row">
                 <div class="session-field">
-                    <label for="sessionProgram">Program</label>
-                    <select id="sessionProgram" name="program" class="session-select" data-theme-dropdown required>
-                        <option value="" selected disabled>Choose a program</option>
-                        @forelse (($bookingPrograms ?? collect()) as $bookingProgram)
-                            <option value="{{ $bookingProgram->title }}">{{ $bookingProgram->title }}</option>
-                        @empty
-                            <option value="General Mind Training Session">General Mind Training Session</option>
-                        @endforelse
-                    </select>
-                    <small class="session-field__error" data-error-for="program"></small>
+                    <label for="sessionPreferredDate">Preferred Date</label>
+                    <input
+                        type="date"
+                        id="sessionPreferredDate"
+                        name="preferred_date"
+                        min="{{ now()->toDateString() }}"
+                        required
+                    >
+                    <small class="session-field__error" data-error-for="preferred_date"></small>
                 </div>
 
                 <div class="session-field">
-                    <label for="sessionTiming">Preferred Timing</label>
+                    <label for="sessionTiming">Preferred Time</label>
                     <select id="sessionTiming" name="timing" data-theme-dropdown required>
-                        <option value="" selected disabled>Select a slot</option>
+                        <option value="" selected disabled>Select a time</option>
                         <option value="Morning (8:00 AM – 11:00 AM IST)">Morning (8:00 AM – 11:00 AM IST)</option>
                         <option value="Midday (11:30 AM – 2:30 PM IST)">Midday (11:30 AM – 2:30 PM IST)</option>
                         <option value="Afternoon (3:00 PM – 6:00 PM IST)">Afternoon (3:00 PM – 6:00 PM IST)</option>
@@ -94,22 +136,37 @@
             </div>
 
             <div class="session-field">
-                <label for="sessionMessage">Your Message</label>
+                <label for="sessionMode">Online or In-Person Consultation</label>
+                <select id="sessionMode" name="consultation_mode" data-theme-dropdown required>
+                    <option value="" selected disabled>Select a mode</option>
+                    <option value="Online consultation">Online consultation</option>
+                    <option value="In-person consultation">In-person consultation</option>
+                    <option value="Either / flexible">Either / flexible</option>
+                </select>
+                <small class="session-field__error" data-error-for="consultation_mode"></small>
+            </div>
+
+            <div class="session-field">
+                <label for="sessionMessage">Briefly Describe Your Requirements</label>
                 <textarea
                     id="sessionMessage"
                     name="message"
                     rows="3"
-                    placeholder="Tell us what you would like to work on or any questions you have..."
+                    placeholder="Share what you would like to explore in your session..."
                     required
                 ></textarea>
                 <small class="session-field__error" data-error-for="message"></small>
             </div>
 
+            <p style="margin:0;color:#5d6e5e;font-size:12px;line-height:1.5;">
+                Our team will connect with you to confirm session availability, consultation fees and other relevant details.
+            </p>
+
             <div class="session-modal__feedback" id="sessionModalFeedback" role="status" aria-live="polite" hidden></div>
 
             <div class="session-modal__actions">
                 <button type="submit" class="btn btn-primary session-modal__submit" id="sessionSubmitBtn">
-                    Send request <span aria-hidden="true">→</span>
+                    Request Your Appointment <span aria-hidden="true">→</span>
                 </button>
             </div>
         </form>
@@ -200,9 +257,14 @@
         position: fixed;
         inset: 0;
         z-index: 1200;
-        display: grid;
-        place-items: center;
-        padding: 20px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding: max(12px, 2.5vh) 16px;
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
@@ -226,14 +288,14 @@
         position: relative;
         z-index: 2;
         width: min(620px, 100%);
-        max-height: min(92vh, 720px);
+        margin-block: auto;
         overflow: visible;
-        padding: 26px 28px 22px;
+        padding: 22px 24px 18px;
         background:
             radial-gradient(circle at 92% 8%, rgba(168, 204, 148, .2), transparent 34%),
             linear-gradient(155deg, #f9fbf4 0%, #f3f7ec 100%);
         border: 1px solid #d9e4cd;
-        border-radius: 24px;
+        border-radius: 22px;
         box-shadow: 0 26px 68px rgba(24, 38, 27, .24);
         transform: translateY(14px) scale(.985);
         transition: transform .25s cubic-bezier(.22, 1, .36, 1);
@@ -245,15 +307,16 @@
 
     .session-modal__close {
         position: absolute;
-        top: 18px;
-        right: 18px;
+        top: 14px;
+        right: 14px;
+        z-index: 3;
         display: grid;
         place-items: center;
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
         border-radius: 50%;
         border: 1px solid #d5e2c7;
-        background: rgba(255, 255, 255, .9);
+        background: rgba(255, 255, 255, .95);
         color: #283e2a;
         font-size: 22px;
         line-height: 1;
@@ -271,8 +334,8 @@
     }
 
     .session-modal__header {
-        padding-right: 36px;
-        margin-bottom: 16px;
+        padding-right: 40px;
+        margin-bottom: 12px;
     }
 
     .session-modal__header .section-kicker {
@@ -283,21 +346,21 @@
         margin: 0 0 6px;
         color: #24392a;
         font-family: var(--font-heading);
-        font-size: clamp(24px, 3.2vw, 30px);
+        font-size: clamp(22px, 3vw, 28px);
         line-height: 1.14;
     }
 
     .session-modal__header > p:last-child {
         margin: 0;
         color: var(--muted, #5d6e5e);
-        font-size: 13px;
-        line-height: 1.55;
+        font-size: 12.5px;
+        line-height: 1.5;
     }
 
     .session-modal__form {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 10px;
     }
 
     .session-modal__row {
@@ -416,7 +479,8 @@
         align-items: center;
         justify-content: flex-end;
         gap: 12px;
-        margin-top: 2px;
+        margin-top: 4px;
+        padding-top: 4px;
     }
 
     .session-modal__submit {
@@ -427,19 +491,37 @@
 
     @media (max-width: 650px) {
         .session-modal {
-            padding: 12px;
+            padding: 10px 10px max(10px, env(safe-area-inset-bottom));
+            align-items: stretch;
         }
 
         .session-modal__dialog {
-            padding: 22px 18px 18px;
-            border-radius: 20px;
-            max-height: 94vh;
-            overflow-y: auto;
+            width: 100%;
+            margin-block: 0 auto;
+            padding: 18px 14px 14px;
+            border-radius: 18px;
+        }
+
+        .session-modal__header {
+            margin-bottom: 10px;
+            padding-right: 34px;
+        }
+
+        .session-modal__header h2 {
+            font-size: clamp(20px, 6vw, 24px);
+        }
+
+        .session-modal__header > p:last-child {
+            display: -webkit-box;
+            overflow: hidden;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            font-size: 12px;
         }
 
         .session-modal__row {
             grid-template-columns: 1fr;
-            gap: 12px;
+            gap: 10px;
         }
 
         .session-modal__actions {
@@ -449,6 +531,27 @@
         .session-modal__submit {
             width: 100%;
             justify-content: center;
+        }
+    }
+
+    @media (max-height: 720px) {
+        .session-modal {
+            align-items: flex-start;
+            padding-top: 10px;
+            padding-bottom: 16px;
+        }
+
+        .session-modal__dialog {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .session-modal__header > p:last-child {
+            display: none;
+        }
+
+        .session-modal__header h2 {
+            font-size: clamp(20px, 4vw, 24px);
         }
     }
 </style>
@@ -479,12 +582,12 @@
             const existing = getStoredQueries();
             existing.unshift(entry);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
-            window.dispatchEvent(new CustomEvent('mindtraining:session-query-saved', {
+            window.dispatchEvent(new CustomEvent('anubhapatel:session-query-saved', {
                 detail: { query: entry, allQueries: existing }
             }));
         };
 
-        window.MindTrainingSessionStore = {
+        window.AnubhaPatelSessionStore = {
             getAll: getStoredQueries,
             clear: () => localStorage.removeItem(STORAGE_KEY)
         };
@@ -529,9 +632,11 @@
             modal.classList.add('is-open');
             modal.setAttribute('aria-hidden', 'false');
             document.body.classList.add('session-modal-open');
+            modal.scrollTop = 0;
 
             setTimeout(() => {
-                form.elements.name?.focus();
+                form.elements.name?.focus({ preventScroll: true });
+                modal.scrollTop = 0;
             }, 50);
         };
 
@@ -589,15 +694,23 @@
             }
 
             const name = (form.elements.name?.value || '').trim();
+            const phone = (form.elements.phone?.value || '').trim();
             const email = (form.elements.email?.value || '').trim();
             const program = (form.elements.program?.value || '').trim();
+            const preferredDate = (form.elements.preferred_date?.value || '').trim();
             const timing = (form.elements.timing?.value || '').trim();
+            const consultationMode = (form.elements.consultation_mode?.value || '').trim();
             const message = (form.elements.message?.value || '').trim();
 
             let isValid = true;
 
             if (!name) {
-                setFieldError('name', 'Please enter your name.');
+                setFieldError('name', 'Please enter your full name.');
+                isValid = false;
+            }
+
+            if (!phone || !/^[0-9]{10}$/.test(phone)) {
+                setFieldError('phone', 'Please enter a valid 10-digit mobile number.');
                 isValid = false;
             }
 
@@ -607,17 +720,27 @@
             }
 
             if (!program) {
-                setFieldError('program', 'Please select a program.');
+                setFieldError('program', 'Please select a consultation type.');
+                isValid = false;
+            }
+
+            if (!preferredDate) {
+                setFieldError('preferred_date', 'Please choose a preferred date.');
                 isValid = false;
             }
 
             if (!timing) {
-                setFieldError('timing', 'Please select a preferred timing.');
+                setFieldError('timing', 'Please select a preferred time.');
+                isValid = false;
+            }
+
+            if (!consultationMode) {
+                setFieldError('consultation_mode', 'Please select online or in-person.');
                 isValid = false;
             }
 
             if (!message) {
-                setFieldError('message', 'Please share a short message.');
+                setFieldError('message', 'Please briefly describe your requirements.');
                 isValid = false;
             }
 
@@ -664,9 +787,12 @@
                 saveQuery({
                     id: 'sess_' + Date.now(),
                     name,
+                    phone,
                     email,
                     program,
+                    preferred_date: preferredDate,
                     timing,
+                    consultation_mode: consultationMode,
                     message,
                     status: 'new',
                     created_at: new Date().toISOString(),

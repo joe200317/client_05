@@ -25,8 +25,10 @@ class PreventDuplicateSubmissionTest extends TestCase
             'name' => 'Riya Shah',
             'email' => 'riya@example.com',
             'phone' => '9876543210',
-            'interest' => 'Focus and attention',
-            'message' => 'I would like to learn more about focus training.',
+            'city' => 'Pune',
+            'interest' => 'Personal consultations',
+            'preferred_mode' => 'Online consultation',
+            'message' => 'I would like to learn more about life transformation guidance.',
         ];
 
         $this->post(route('contact.store'), $payload)->assertRedirect(route('contact'));
@@ -40,8 +42,11 @@ class PreventDuplicateSubmissionTest extends TestCase
         $payload = [
             'name' => 'Aman Verma',
             'email' => 'aman@example.com',
-            'program' => 'Focus Foundations',
+            'phone' => '9876543210',
+            'program' => 'Life Transformation Consultation',
+            'preferred_date' => now()->addDay()->toDateString(),
             'timing' => 'Morning (8:00 AM – 11:00 AM IST)',
+            'consultation_mode' => 'Online consultation',
             'message' => 'Looking for a morning slot.',
         ];
 

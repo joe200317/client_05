@@ -10,19 +10,25 @@ use Illuminate\Support\Str;
 class Program extends Model
 {
     public const CATEGORY_OPTIONS = [
-        'Mind Trainer',
-        'Mind Coaching',
-        'Mental Wellness & Alternative Healing',
-        'Corporate & Soft Skills Training',
+        'Mindfulness',
+        'Mind and Memory',
+        'Emotional Wellness',
+        'Life Transformation',
+        'Holistic Wellness',
+        'Wealth Consciousness',
+        'Career Growth',
+        'Relationship Wellness',
+        'Spiritual Awareness',
+        'Corporate Training',
         'Others',
     ];
 
     public const TYPE_OPTIONS = [
-        'Seminar',
-        'Webinar',
-        '1-on-1 Seminar',
-        'Mind Trainer',
-        'Personal and Professional Development Skills',
+        'Program',
+        'Workshop',
+        'Consultation',
+        'Corporate Training',
+        'Personal Development',
         'Others',
     ];
 
@@ -84,7 +90,7 @@ class Program extends Model
 
     public function getExcerptAttribute(): string
     {
-        return Str::limit(strip_tags((string) $this->description), 140);
+        return Str::limit(strip_tags((string) $this->description), 220);
     }
 
     public function scopeVisible(Builder $query): Builder

@@ -58,6 +58,11 @@ class BlogPost extends Model
         return app(MediaStorage::class)->resolvePublicUrl($this->cover_image_path);
     }
 
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('is_published', true)

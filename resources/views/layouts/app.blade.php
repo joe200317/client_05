@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Mind Training | Corporate Mind Wellness')</title>
+    <title>@yield('title', 'Dr. Anubha Patel | Life Transformation Mentor')</title>
 
-    <meta name="description" content="@yield('meta_description', 'Discover corporate mind wellness programs designed to support focus, emotional well-being and workplace productivity.')">
-    <meta name="keywords" content="mind training, corporate wellness, mindfulness programs, leadership development, stress management">
+    <meta name="description" content="@yield('meta_description', 'Discover mindfulness, holistic wellness and life transformation guidance with Dr. Anubha Patel.')">
+    <meta name="keywords" content="Dr. Anubha Patel, life transformation mentor, mindfulness trainer, holistic wellness, conscious living, personal development">
 
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#244c20">
@@ -18,26 +18,27 @@
     <link rel="canonical" href="{{ url()->current() }}">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="@yield('title', 'Mind Training | Corporate Mind Wellness')">
-    <meta property="og:description" content="@yield('meta_description', 'Corporate mind wellness and workplace well-being programs.')">
+    <meta property="og:title" content="@yield('title', 'Dr. Anubha Patel | Life Transformation Mentor')">
+    <meta property="og:description" content="@yield('meta_description', 'Transform your life through mindfulness, holistic wellness and conscious living.')">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset('images/mindfulness-hero.png') }}">
+    <meta property="og:image" content="{{ asset('images/gallery-moment-meditation.png') }}">
     <meta name="twitter:card" content="summary_large_image">
 
     <script type="application/ld+json">
         {
             "@@context": "https://schema.org",
-            "@type": "ProfessionalService",
-            "name": "Mind Training",
-            "description": "Corporate mind wellness, mindfulness and professional growth programs.",
+            "@type": "Person",
+            "name": "Dr. Anubha Patel",
+            "jobTitle": "Holistic Life Wellness Consultant & Life Transformation Mentor",
+            "description": "Author, mindfulness trainer and life transformation mentor helping individuals discover inner potential through conscious living.",
             "url": "{{ url('/') }}",
-            "telephone": "+91-98765-43210",
-            "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Pune",
-                "addressRegion": "Maharashtra",
-                "addressCountry": "IN"
-            }
+            "knowsAbout": [
+                "Mindfulness",
+                "Holistic Wellness",
+                "Life Transformation",
+                "Emotional Wellness",
+                "Conscious Living"
+            ]
         }
     </script>
 

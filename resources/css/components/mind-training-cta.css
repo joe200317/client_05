@@ -78,8 +78,9 @@
 .mind-training-cta-visual {
     position: relative;
     display: grid;
-    min-height: 190px;
+    min-height: 210px;
     place-items: center;
+    justify-items: center;
     isolation: isolate;
 }
 
@@ -93,8 +94,8 @@
 }
 
 .mind-training-cta-orbit--outer {
-    width: 180px;
-    height: 180px;
+    width: 196px;
+    height: 196px;
     animation: mind-training-cta-orbit 42s linear infinite;
 }
 
@@ -111,8 +112,8 @@
 }
 
 .mind-training-cta-orbit--inner {
-    width: 132px;
-    height: 132px;
+    width: 148px;
+    height: 148px;
     border-style: dashed;
     border-color: rgba(255, 255, 255, .18);
     animation: mind-training-cta-orbit 58s linear infinite reverse;
@@ -144,12 +145,12 @@
 }
 
 .mind-training-cta-satellite--outer {
-    --mind-training-cta-satellite-size: 168px;
+    --mind-training-cta-satellite-size: 184px;
     animation: mind-training-cta-satellite-orbit 23s linear infinite;
 }
 
 .mind-training-cta-satellite--inner {
-    --mind-training-cta-satellite-size: 120px;
+    --mind-training-cta-satellite-size: 136px;
     animation: mind-training-cta-satellite-orbit 37s linear infinite reverse;
 }
 
@@ -164,22 +165,28 @@
 .mind-training-cta-center {
     position: relative;
     z-index: 1;
-    display: flex;
-    width: 100px;
-    height: 100px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    width: 148px;
+    height: 148px;
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    justify-items: center;
+    gap: 4px;
+    padding: 18px 16px;
+    margin: 0 auto;
+    text-align: center;
     background: linear-gradient(100deg, #2d7542 0%, #80a947 52%, #347445 100%);
     border: 4px solid rgba(255, 255, 255, .72);
     border-radius: 50%;
     box-shadow: 0 10px 26px rgba(25, 55, 31, .16);
+    box-sizing: border-box;
 }
 
 .mind-training-cta-center svg {
-    width: 30px;
-    height: 30px;
-    margin-bottom: 2px;
+    display: block;
+    width: 26px;
+    height: 26px;
+    margin: 0;
     color: #fff;
     stroke: currentColor;
     stroke-width: 1.5;
@@ -188,16 +195,30 @@
 }
 
 .mind-training-cta-center strong {
+    display: block;
+    max-width: 9.5ch;
+    margin: 0;
     color: #fff;
     font-family: var(--font-heading);
-    font-size: 11px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.2px;
+    text-align: center;
+    text-wrap: balance;
 }
 
 .mind-training-cta-center span {
-    margin-top: 1px;
-    color: rgba(255,255,255,.82);
-    font-size: 6px;
-    letter-spacing: .3px;
+    display: block;
+    max-width: 11ch;
+    margin: 0;
+    color: rgba(255,255,255,.9);
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: .15px;
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
 }
 
 .mind-training-cta-chip {
@@ -229,18 +250,19 @@
 }
 
 .mind-training-cta-chip--focus {
-    top: 16%;
-    left: 0;
+    top: 12%;
+    left: 2%;
 }
 
 .mind-training-cta-chip--memory {
-    top: 22%;
-    right: 0;
+    top: 12%;
+    right: 2%;
 }
 
 .mind-training-cta-chip--growth {
-    bottom: 12%;
-    left: 2%;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 @media (max-width: 900px) {
@@ -256,59 +278,81 @@
 
 @media (max-width: 650px) {
     .mind-training-cta {
-        padding: 28px 0 36px;
+        padding: 24px 0 32px;
     }
 
     .mind-training-cta-card {
-        gap: 6px;
-        padding: 16px 14px 12px;
-        border-radius: 16px;
+        gap: 18px;
+        padding: 18px 16px 16px;
+        border-radius: 18px;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .mind-training-cta-copy {
+        max-width: 100%;
+        text-align: left;
     }
 
     .mind-training-cta h2 {
+        max-width: none;
         font-size: clamp(18px, 5.5vw, 24px);
     }
 
     .mind-training-cta-copy > p:not(.section-kicker) {
-        font-size: 12px;
-        margin: 8px 0 12px;
+        max-width: none;
+        font-size: 12.5px;
+        margin: 8px 0 14px;
+    }
+
+    .mind-training-cta-copy .btn {
+        width: 100%;
+        justify-content: center;
     }
 
     .mind-training-cta-visual {
-        min-height: 160px;
-        margin: 0 -6px;
+        min-height: 210px;
+        width: 100%;
+        margin: 0;
+        overflow: hidden;
     }
 
     .mind-training-cta-orbit--outer {
-        width: 150px;
-        height: 150px;
+        width: min(168px, 48vw);
+        height: min(168px, 48vw);
     }
 
     .mind-training-cta-orbit--inner {
-        width: 110px;
-        height: 110px;
+        width: min(126px, 36vw);
+        height: min(126px, 36vw);
     }
 
     .mind-training-cta-satellite--outer {
-        --mind-training-cta-satellite-size: 140px;
+        --mind-training-cta-satellite-size: min(156px, 44vw);
     }
 
     .mind-training-cta-satellite--inner {
-        --mind-training-cta-satellite-size: 100px;
+        --mind-training-cta-satellite-size: min(114px, 32vw);
     }
 
     .mind-training-cta-center {
-        width: 86px;
-        height: 86px;
+        width: min(126px, 36vw);
+        height: min(126px, 36vw);
+        gap: 3px;
+        padding: 14px 12px;
     }
 
     .mind-training-cta-center svg {
-        width: 26px;
-        height: 26px;
+        width: 22px;
+        height: 22px;
     }
 
     .mind-training-cta-center strong {
-        font-size: 10px;
+        font-size: 11px;
+    }
+
+    .mind-training-cta-center span {
+        font-size: 6.5px;
     }
 
     .mind-training-cta-chip {
@@ -323,18 +367,19 @@
     }
 
     .mind-training-cta-chip--focus {
-        top: 12%;
-        left: 0;
+        top: 10%;
+        left: 6%;
     }
 
     .mind-training-cta-chip--memory {
-        top: 18%;
-        right: 0;
+        top: 10%;
+        right: 6%;
     }
 
     .mind-training-cta-chip--growth {
         bottom: 8%;
-        left: 0;
+        left: 50%;
+        transform: translateX(-50%);
     }
 }
 

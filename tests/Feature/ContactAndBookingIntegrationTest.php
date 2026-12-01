@@ -19,13 +19,17 @@ class ContactAndBookingIntegrationTest extends TestCase
             'name' => 'Riya Shah',
             'email' => 'riya@example.com',
             'phone' => '9876543210',
-            'interest' => 'Focus and attention',
-            'message' => 'I would like to learn more about focus training.',
+            'city' => 'Pune',
+            'interest' => 'Personal consultations',
+            'preferred_mode' => 'Online consultation',
+            'message' => 'I would like to learn more about life transformation guidance.',
         ])->assertRedirect(route('contact'));
 
         $this->assertDatabaseHas('contact_messages', [
             'email' => 'riya@example.com',
-            'topic' => 'Focus and attention',
+            'city' => 'Pune',
+            'topic' => 'Personal consultations',
+            'preferred_mode' => 'Online consultation',
             'is_read' => 0,
         ]);
 
@@ -42,7 +46,8 @@ class ContactAndBookingIntegrationTest extends TestCase
             ->get(route('admin.messages.show', $message))
             ->assertOk()
             ->assertSee('Riya Shah')
-            ->assertSee('I would like to learn more about focus training.');
+            ->assertSee('Pune')
+            ->assertSee('I would like to learn more about life transformation guidance.');
 
         $this->assertTrue($message->fresh()->is_read);
     }
@@ -50,11 +55,11 @@ class ContactAndBookingIntegrationTest extends TestCase
     public function test_session_booking_is_saved_and_visible_in_admin(): void
     {
         Program::create([
-            'category' => 'Mind Trainer',
-            'type' => 'Seminar',
-            'title' => 'Focus Foundations',
-            'slug' => 'focus-foundations',
-            'description' => 'A practical focus program.',
+            'category' => 'Mindfulness',
+            'type' => 'Program',
+            'title' => 'Mindfulness and Conscious Living',
+            'slug' => 'mindfulness-and-conscious-living',
+            'description' => 'A practical mindfulness program.',
             'is_visible' => true,
             'display_order' => 1,
         ]);
@@ -62,14 +67,18 @@ class ContactAndBookingIntegrationTest extends TestCase
         $this->postJson(route('session-bookings.store'), [
             'name' => 'Aman Verma',
             'email' => 'aman@example.com',
-            'program' => 'Focus Foundations',
+            'phone' => '9876543210',
+            'program' => 'Life Transformation Consultation',
+            'preferred_date' => now()->addDay()->toDateString(),
             'timing' => 'Morning (8:00 AM – 11:00 AM IST)',
+            'consultation_mode' => 'Online consultation',
             'message' => 'Looking for a morning slot.',
         ])->assertCreated();
 
         $this->assertDatabaseHas('session_bookings', [
             'email' => 'aman@example.com',
-            'program' => 'Focus Foundations',
+            'program' => 'Life Transformation Consultation',
+            'consultation_mode' => 'Online consultation',
             'status' => 'new',
         ]);
 
@@ -86,15 +95,15 @@ class ContactAndBookingIntegrationTest extends TestCase
             ->get(route('admin.bookings.show', $booking))
             ->assertOk()
             ->assertSee('Aman Verma')
-            ->assertSee('Focus Foundations')
+            ->assertSee('Life Transformation Consultation')
             ->assertSee('Looking for a morning slot.');
     }
 
-    public function test_programs_page_shows_coming_soon_when_under_six_items(): void
+    public function test_programs_page_lists_visible_programs(): void
     {
         Program::create([
-            'category' => 'Mind Trainer',
-            'type' => 'Webinar',
+            'category' => 'Mindfulness',
+            'type' => 'Program',
             'title' => 'Only Program',
             'slug' => 'only-program',
             'description' => 'Single visible program.',
@@ -105,6 +114,6 @@ class ContactAndBookingIntegrationTest extends TestCase
         $this->get(route('programs'))
             ->assertOk()
             ->assertSee('Only Program')
-            ->assertSee('Upcoming programs');
+            ->assertSee('Understand Yourself. Unlock Your Potential.');
     }
 }

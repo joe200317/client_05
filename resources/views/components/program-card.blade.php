@@ -10,13 +10,12 @@
 
 <article {{ $attributes->class(['program-offer-card', 'program-offer-card--rich', 'reveal']) }}>
     <div class="program-offer-media">
-        @if ($program->thumbnail_url)
-            <img src="{{ $program->thumbnail_url }}" alt="{{ $program->title }}">
-        @else
-            <div class="program-offer-media__fallback" aria-hidden="true">
-                <span>✦</span>
-            </div>
-        @endif
+        <div class="program-offer-media__fallback" aria-hidden="true">
+            <span class="program-offer-media__glow"></span>
+            <span class="program-offer-media__ring"></span>
+            <span class="program-offer-media__leaf"></span>
+            <span class="program-offer-media__mark">◎</span>
+        </div>
         <span class="program-offer-index">{{ $index }}</span>
     </div>
 

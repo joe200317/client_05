@@ -21,14 +21,16 @@ class ContactController extends Controller
         ContactMessage::create([
             'name' => trim($validated['name']),
             'email' => strtolower(trim($validated['email'])),
-            'phone' => $validated['phone'] ?? null,
+            'phone' => $validated['phone'],
+            'city' => trim($validated['city']),
             'topic' => $validated['interest'],
+            'preferred_mode' => $validated['preferred_mode'],
             'message' => trim($validated['message']),
             'is_read' => false,
         ]);
 
         return redirect()
             ->route('contact')
-            ->with('status', 'Thank you. Your message has been sent successfully.');
+            ->with('status', 'Thank you. Your enquiry has been submitted successfully.');
     }
 }

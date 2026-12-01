@@ -1,9 +1,8 @@
-
 @extends('layouts.app')
 
-@section('title', 'About Us | Mind Training for Everyday Growth')
+@section('title', 'About Dr. Anubha Patel | Holistic Life Wellness Consultant')
 
-@section('meta_description', 'Discover the philosophy behind Mind Training. Learn how our practical approach supports focus, memory, confident learning and personal growth.')
+@section('meta_description', 'Meet Dr. Anubha Patel — author, holistic life wellness consultant, mindfulness trainer and life transformation mentor.')
 
 @push('styles')
     @vite('resources/css/pages/about.css')
@@ -13,35 +12,33 @@
     <x-layout.navbar />
 
     <main>
-        {{-- About hero --}}
         <section class="about-hero">
             <div class="about-hero-decoration about-hero-decoration--one"></div>
             <div class="about-hero-decoration about-hero-decoration--two"></div>
 
             <div class="section-container about-hero-grid">
                 <div class="about-hero-copy reveal">
-                    <p class="section-kicker">A little about us</p>
-                    <h1>A more thoughtful way to <span>learn, grow and thrive.</span></h1>
+                    <p class="section-kicker">About Dr. Anubha Patel</p>
+                    <h1>Author | Holistic Life Wellness Consultant | <span>Mindfulness Trainer | Life Transformation Mentor</span></h1>
                     <p>
-                        We believe that the mind is something we can keep exploring.
-                        With practical training and consistent practice, everyday skills
-                        like focus, memory and learning can become more intentional.
+                        Discovering the connection between the inner and outer world —
+                        and helping individuals recognise the power that already exists within them.
                     </p>
                     <div class="about-hero-actions">
                         <a href="{{ route('programs') }}" class="btn btn-primary">
                             Explore our programs <span aria-hidden="true">↗</span>
                         </a>
-                        <a href="#our-approach" class="text-link">
-                            Discover our approach <span aria-hidden="true">↓</span>
+                        <a href="#personal-philosophy" class="text-link">
+                            Read my philosophy <span aria-hidden="true">↓</span>
                         </a>
                     </div>
                     <div class="about-hero-note">
                         <span aria-hidden="true">✳</span>
-                        <p>Small steps can shape meaningful change.</p>
+                        <p>Transform Your Life. Redefine Your Success.</p>
                     </div>
                 </div>
 
-                <div class="about-hero-visual reveal" role="img" aria-label="Decorative illustration representing mindful learning and personal growth">
+                <div class="about-hero-visual reveal" role="img" aria-label="Decorative illustration representing conscious living and inner growth">
                     <div class="about-hero-sun"></div>
                     <div class="about-hero-orbit about-hero-orbit--outer"></div>
                     <div class="about-hero-orbit about-hero-orbit--inner"></div>
@@ -64,61 +61,55 @@
                                 <path d="M40 20V62M25 30C32 30 35 35 35 41M55 30C48 30 45 35 45 41"/>
                             </svg>
                         </span>
-                        <span class="about-center-title">Mind Training</span>
-                        <span class="about-center-subtitle">Learn with intention</span>
+                        <span class="about-center-title">Dr. Anubha Patel</span>
+                        <span class="about-center-subtitle">Conscious living</span>
                     </div>
 
-                    <x-home.mind-skill-callout skill="focus" number="01" label="Focus" caption="Stay present" class="about-floating-card--top mind-skill-callout--image-left" />
-                    <x-home.mind-skill-callout skill="growth" number="02" label="Growth" caption="Keep exploring" class="about-floating-card--bottom" />
+                    <x-home.mind-skill-callout skill="focus" number="01" label="Awareness" caption="Inner world" class="about-floating-card--top mind-skill-callout--image-left" />
+                    <x-home.mind-skill-callout skill="growth" number="02" label="Growth" caption="Outer change" class="about-floating-card--bottom" />
 
-                    <p class="about-visual-caption">A journey of everyday growth</p>
+                    <p class="about-visual-caption">Inner power. Outer transformation.</p>
                 </div>
             </div>
         </section>
 
-        {{-- Our purpose --}}
         <section class="about-purpose section-pad">
             <x-home.leaf class="about-botanical-leaf about-botanical-leaf--purpose reveal" />
 
             <div class="section-container about-purpose-grid">
                 <div class="about-purpose-label reveal">
-                    <p class="section-kicker">Why we are here</p>
+                    <p class="section-kicker">Her journey</p>
                     <span class="about-big-number">01</span>
-                    <span class="about-number-caption">Our purpose</span>
+                    <span class="about-number-caption">Inner &amp; outer world</span>
                 </div>
 
                 <div class="about-purpose-copy reveal">
-                    <h2>Helping people make the most of the mind they use every day.</h2>
+                    <h2>Discovering the Connection Between the Inner and Outer World</h2>
                     <p>
-                        Learning, remembering, concentrating and making decisions are
-                        part of everyday life. Yet, we rarely pause to think about how
-                        we use these abilities or how we might develop them.
+                        Dr. Anubha Patel believes that every individual carries unique abilities, experiences and possibilities within themselves.
+                        However, many people spend their lives searching for answers outside without understanding the power that exists within them.
                     </p>
                     <p>
-                        Mind Training is built around making these skills easier to
-                        understand and practise. We bring attention to small, useful
-                        techniques that people can explore in their studies, work
-                        and personal lives.
+                        Her journey brings together professional experience, personal learning, mindfulness, holistic wellness and an interest in traditional wisdom.
+                        Through years of observation and learning, she has developed an approach that encourages individuals to understand their thoughts, emotions, beliefs and actions before attempting to change their external circumstances.
                     </p>
                     <div class="about-purpose-quote">
                         <span aria-hidden="true">“</span>
-                        <p>Growth begins when we become more intentional about how we learn.</p>
+                        <p>Many of the answers we search for are already hidden within us.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        {{-- Philosophy --}}
-        <section class="about-philosophy section-pad" id="our-approach">
+        <section class="about-philosophy section-pad" id="personal-philosophy">
             <x-home.leaf class="about-botanical-leaf about-botanical-leaf--philosophy reveal" />
 
             <div class="section-container">
                 <header class="section-heading reveal">
-                    <p class="section-kicker">Our philosophy</p>
-                    <h2>Progress doesn't have to be complicated.</h2>
+                    <p class="section-kicker">My Personal Philosophy</p>
+                    <h2>Life is a continuous journey of learning and self-discovery.</h2>
                     <p>
-                        We believe meaningful development can begin with simple ideas,
-                        thoughtful guidance and regular practice.
+                        Every experience teaches us something about ourselves, whether it brings happiness, success, disappointment or pain.
                     </p>
                 </header>
 
@@ -132,10 +123,9 @@
                                 <path d="M24 3v6m0 30v6M3 24h6m30 0h6"/>
                             </svg>
                         </span>
-                        <h3>Understand your mind</h3>
+                        <h3>Recognise your potential</h3>
                         <p>
-                            Become more aware of how you pay attention, process
-                            information and approach everyday challenges.
+                            My purpose is to help individuals recognise their inner potential and understand how their thoughts, emotions and decisions influence different areas of their lives.
                         </p>
                     </article>
 
@@ -147,10 +137,9 @@
                                 <path d="M24 9v27m-9-17c4 0 7 3 7 7m11-7c-4 0-7 3-7 7"/>
                             </svg>
                         </span>
-                        <h3>Practise with purpose</h3>
+                        <h3>Success is personal</h3>
                         <p>
-                            Explore practical exercises and techniques that connect
-                            learning goals with everyday routines.
+                            I do not believe that success has the same meaning for everyone. For some, it means financial growth. For others, good health, peaceful relationships or the freedom to live according to their values.
                         </p>
                     </article>
 
@@ -163,17 +152,15 @@
                                 <path d="M24 22C24 11 31 5 41 6C42 17 35 24 24 22Z"/>
                             </svg>
                         </span>
-                        <h3>Grow step by step</h3>
+                        <h3>Create a life that fits</h3>
                         <p>
-                            Make room for reflection, consistency and gradual
-                            improvement at a pace that feels realistic.
+                            I want to help you discover what success truly means to you and support you in creating a life that reflects that understanding.
                         </p>
                     </article>
                 </div>
             </div>
         </section>
 
-        {{-- What makes the approach thoughtful --}}
         <section class="about-beliefs section-pad">
             <div class="section-container about-beliefs-grid">
                 <div class="about-beliefs-visual reveal">
@@ -188,104 +175,116 @@
                         </svg>
                     </div>
                     <div class="beliefs-stamp">
-                        <span>THOUGHTFUL</span>
-                        <strong>by nature</strong>
-                        <span>GROWING BY PRACTICE</span>
+                        <span>VISION</span>
+                        <strong>&amp; mission</strong>
+                        <span>PURPOSEFUL LIVING</span>
                     </div>
                 </div>
 
                 <div class="about-beliefs-copy reveal">
-                    <p class="section-kicker">What guides us</p>
-                    <h2>People are different. Their learning journeys should be, too.</h2>
-                    <p>
-                        There isn't one approach that works the same way for everyone.
-                        A student's learning goals may look different from a professional's
-                        or a team's. That's why we value an approach that starts by
-                        understanding the person and what they want to work towards.
-                    </p>
-
+                    <p class="section-kicker">Vision &amp; Mission</p>
+                    <h2>Creating a society rooted in self-awareness and purpose.</h2>
                     <div class="belief-list">
                         <div>
                             <span>01</span>
-                            <p><strong>Personal and purposeful</strong><small>Start with the goals and skills that matter to you.</small></p>
+                            <p><strong>Our Vision</strong><small>To create a society where individuals live with greater self-awareness, emotional balance, compassion and a meaningful understanding of their purpose.</small></p>
                         </div>
                         <div>
                             <span>02</span>
-                            <p><strong>Practical and approachable</strong><small>Focus on ideas that can be explored in everyday life.</small></p>
-                        </div>
-                        <div>
-                            <span>03</span>
-                            <p><strong>Consistent and encouraging</strong><small>Make progress through small steps and regular practice.</small></p>
+                            <p><strong>Our Mission</strong><small>To make mindfulness, conscious living and holistic life wellness accessible through practical training, personal consultations, educational programs and community initiatives.</small></p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        {{-- Who it is for --}}
         <section class="about-audience section-pad">
             <x-home.leaf class="about-botanical-leaf about-botanical-leaf--audience reveal" />
 
             <div class="section-container">
                 <div class="about-audience-heading reveal">
                     <div>
-                        <p class="section-kicker">Learning for every stage</p>
-                        <h2>Different people. Different goals. Room to grow.</h2>
+                        <p class="section-kicker">Our Core Values</p>
+                        <h2>Principles that guide every conversation and program.</h2>
                     </div>
                     <p>
-                        Our areas of focus can support people across learning,
-                        professional life and personal development.
+                        Values that support self-awareness, compassion and responsible living.
                     </p>
                 </div>
 
                 <div class="about-audience-grid">
-                    <article class="about-audience-card reveal">
-                        <span class="audience-card-index">01 / LEARN</span>
-                        <div class="about-audience-art audience-art--learn" aria-hidden="true">
-                            <svg viewBox="0 0 64 64" fill="none">
-                                <path d="M8 15c9-3 17-1 24 5 7-6 15-8 24-5v35c-9-3-17-1-24 5-7-6-15-8-24-5V15Z"/>
-                                <path d="M32 20v35m-16-27c5-1 9 0 12 2m20-2c-5-1-9 0-12 2"/>
-                            </svg>
-                        </div>
-                        <h3>Students & learners</h3>
-                        <p>Explore focus, memory and study habits that support more intentional learning.</p>
-                    </article>
+                    @foreach ([
+                        ['01 / AWARE', 'Self-awareness', 'Understand your thoughts, emotions and choices with greater clarity.'],
+                        ['02 / CARE', 'Compassion', 'Meet yourself and others with kindness and understanding.'],
+                        ['03 / THANKS', 'Gratitude', 'Recognise what supports your growth and everyday well-being.'],
+                        ['04 / TRUTH', 'Integrity', 'Align your actions with your values and intentions.'],
+                        ['05 / LEARN', 'Continuous learning', 'Stay open to growth through every life experience.'],
+                        ['06 / LIVE', 'Responsible living', 'Make conscious choices that support yourself and society.'],
+                        ['07 / LIFT', 'Social empowerment', 'Share learning that uplifts communities and relationships.'],
+                    ] as [$index, $title, $copy])
+                        <article class="about-audience-card reveal">
+                            <span class="audience-card-index">{{ $index }}</span>
+                            <h3>{{ $title }}</h3>
+                            <p>{{ $copy }}</p>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
 
-                    <article class="about-audience-card reveal">
-                        <span class="audience-card-index">02 / DEVELOP</span>
-                        <div class="about-audience-art audience-art--develop" aria-hidden="true">
-                            <svg viewBox="0 0 64 64" fill="none">
-                                <circle cx="32" cy="22" r="11"/>
-                                <path d="M12 55c1-13 8-20 20-20s19 7 20 20"/>
-                                <path d="m25 23 5 5 10-12"/>
-                            </svg>
-                        </div>
-                        <h3>Personal growth</h3>
-                        <p>Build awareness, confidence and everyday habits that encourage continued development.</p>
-                    </article>
+        <section class="about-purpose section-pad">
+            <div class="section-container about-purpose-grid">
+                <div class="about-purpose-label reveal">
+                    <p class="section-kicker">BLEISS</p>
+                    <span class="about-big-number">02</span>
+                    <span class="about-number-caption">Philosophy</span>
+                </div>
+                <div class="about-purpose-copy reveal">
+                    <h2>The BLEISS Philosophy</h2>
+                    <p>
+                        BLEISS represents an approach towards understanding yourself, improving your quality of life and becoming a positive influence on the people around you.
+                    </p>
+                    <p>
+                        It begins with recognising your own needs, developing your inner power and sharing your learning with others.
+                    </p>
+                    <div class="about-purpose-quote">
+                        <span aria-hidden="true">“</span>
+                        <p>Bless yourself first and allow your growth to become a blessing for others.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                    <article class="about-audience-card reveal">
-                        <span class="audience-card-index">03 / WORK TOGETHER</span>
-                        <div class="about-audience-art audience-art--teams" aria-hidden="true">
-                            <svg viewBox="0 0 64 64" fill="none">
-                                <circle cx="32" cy="19" r="9"/>
-                                <circle cx="13" cy="25" r="6"/>
-                                <circle cx="51" cy="25" r="6"/>
-                                <path d="M15 54c1-10 7-16 17-16s16 6 17 16M3 51c1-8 4-12 11-13m47 13c-1-8-4-12-11-13"/>
-                            </svg>
-                        </div>
-                        <h3>Professionals & teams</h3>
-                        <p>Explore practical approaches to focus, communication and a more mindful workday.</p>
-                    </article>
+        <section class="about-beliefs section-pad">
+            <div class="section-container about-beliefs-grid">
+                <div class="about-beliefs-copy reveal" style="order:0;">
+                    <p class="section-kicker">Author</p>
+                    <h2>The Secret Code of Life Transformation</h2>
+                    <p>
+                        Through her book, <em>The Secret Code of Life Transformation: Redefine Your Success</em>, Dr. Anubha Patel shares practical wisdom that encourages individuals to explore their inner world and improve different areas of their lives.
+                    </p>
+                    <p>
+                        The book brings together 20 meaningful life lessons that support self-discovery, emotional awareness, personal growth and conscious decision-making.
+                    </p>
+                    <a href="{{ route('blogs') }}" class="text-link">Explore related insights <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="about-beliefs-visual reveal">
+                    <div class="beliefs-visual-ring beliefs-visual-ring--one"></div>
+                    <div class="beliefs-visual-ring beliefs-visual-ring--two"></div>
+                    <div class="beliefs-stamp">
+                        <span>REDEFINE</span>
+                        <strong>your success</strong>
+                        <span>20 LIFE LESSONS</span>
+                    </div>
                 </div>
             </div>
         </section>
 
         <x-layout.mind-training-cta
-            eyebrow="A thoughtful next step"
-            title="Find a mind training path that feels right for you."
-            description="Whether you want to strengthen focus, memory or everyday learning, we can help you explore a practical place to begin."
-            button-text="Get in touch"
+            eyebrow="A message from Dr. Anubha Patel"
+            title="You are not required to become someone else to experience a better life."
+            description="Your journey begins when you understand who you are, recognise what needs to change and give yourself the opportunity to grow."
+            button-text="Book a Session"
             :button-url="route('contact')"
         />
     </main>

@@ -30,8 +30,11 @@
         <div class="detail-grid">
             <div class="detail-item"><span>Name</span><strong>{{ $booking->name }}</strong></div>
             <div class="detail-item"><span>Email</span><strong>{{ $booking->email }}</strong></div>
-            <div class="detail-item"><span>Program</span><strong>{{ $booking->program }}</strong></div>
-            <div class="detail-item"><span>Preferred timing</span><strong>{{ $booking->timing }}</strong></div>
+            <div class="detail-item"><span>Phone</span><strong>{{ $booking->phone ?: '—' }}</strong></div>
+            <div class="detail-item"><span>Consultation type</span><strong>{{ $booking->program }}</strong></div>
+            <div class="detail-item"><span>Preferred date</span><strong>{{ $booking->preferred_date?->format('d M Y') ?: '—' }}</strong></div>
+            <div class="detail-item"><span>Preferred time</span><strong>{{ $booking->timing }}</strong></div>
+            <div class="detail-item"><span>Mode</span><strong>{{ $booking->consultation_mode ?: '—' }}</strong></div>
             <div class="detail-item"><span>Submitted</span><strong>{{ $booking->created_at?->format('d M Y, h:i A') }}</strong></div>
             <div class="detail-item"><span>Status</span><strong>{{ ucfirst($booking->status) }}</strong></div>
         </div>

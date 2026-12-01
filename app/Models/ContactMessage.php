@@ -10,7 +10,9 @@ class ContactMessage extends Model
         'name',
         'email',
         'phone',
+        'city',
         'topic',
+        'preferred_mode',
         'message',
         'is_read',
     ];

@@ -23,13 +23,28 @@ document.addEventListener('DOMContentLoaded', () => {
     initFormSubmitGuards();
     window.unlockFormSubmission = unlockFormSubmission;
 
-    // Keep Contact form custom dropdown (reference UI) working as before.
-    const dropdown = document.querySelector('.contact-dropdown');
-    const dropdownMenu = document.querySelector('.contact-dropdown-menu');
-    const dropdownValue = document.querySelector('.contact-dropdown-value');
-    const nativeSelect = document.querySelector('.contact-native-select');
+    // Keep Contact form custom dropdowns working for multiple fields.
+    const contactDropdownLabels = document.querySelectorAll('.contact-form-grid label');
 
-    if (dropdown && dropdownMenu && dropdownValue && nativeSelect) {
+    const closeAllContactDropdowns = () => {
+        contactDropdownLabels.forEach((label) => {
+            const dropdown = label.querySelector('.contact-dropdown');
+            const menu = label.querySelector('.contact-dropdown-menu');
+            dropdown?.setAttribute('aria-expanded', 'false');
+            menu?.classList.remove('is-open');
+        });
+    };
+
+    contactDropdownLabels.forEach((label) => {
+        const dropdown = label.querySelector('.contact-dropdown');
+        const dropdownMenu = label.querySelector('.contact-dropdown-menu');
+        const dropdownValue = label.querySelector('.contact-dropdown-value');
+        const nativeSelect = label.querySelector('.contact-native-select');
+
+        if (! dropdown || ! dropdownMenu || ! dropdownValue || ! nativeSelect) {
+            return;
+        }
+
         const closeDropdown = () => {
             dropdown.setAttribute('aria-expanded', 'false');
             dropdownMenu.classList.remove('is-open');
@@ -37,9 +52,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         dropdown.addEventListener('click', () => {
             const isOpen = dropdown.getAttribute('aria-expanded') === 'true';
-            if (isOpen) {
-                closeDropdown();
-            } else {
+            closeAllContactDropdowns();
+
+            if (! isOpen) {
                 dropdown.setAttribute('aria-expanded', 'true');
                 dropdownMenu.classList.add('is-open');
                 dropdownMenu.querySelector('button')?.focus();
@@ -63,13 +78,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 closeDropdown();
             }
         });
+    });
 
-        document.addEventListener('click', (event) => {
-            if (!event.target.closest('.contact-form-grid label')) {
-                closeDropdown();
-            }
-        });
-    }
+    document.addEventListener('click', (event) => {
+        if (! event.target.closest('.contact-form-grid label')) {
+            closeAllContactDropdowns();
+        }
+    });
 
     const phoneInput = document.querySelector('.contact-form input[name="phone"]');
     if (phoneInput) {
@@ -79,19 +94,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const contactForm = document.querySelector('.contact-form');
-    if (contactForm && nativeSelect) {
+    if (contactForm) {
         contactForm.setAttribute('data-loading-text', 'Sending...');
         contactForm.addEventListener('submit', (event) => {
-            if (!nativeSelect.value) {
-                event.preventDefault();
-                unlockFormSubmission(contactForm);
-                nativeSelect.setCustomValidity('Please choose what you are interested in.');
-                nativeSelect.reportValidity();
-                dropdown?.focus();
-                return;
-            }
+            const requiredSelects = contactForm.querySelectorAll('.contact-native-select[required]');
 
-            nativeSelect.setCustomValidity('');
+            for (const select of requiredSelects) {
+                if (! select.value) {
+                    event.preventDefault();
+                    unlockFormSubmission(contactForm);
+                    select.setCustomValidity('Please complete this field.');
+                    select.reportValidity();
+                    select.closest('label')?.querySelector('.contact-dropdown')?.focus();
+                    return;
+                }
+
+                select.setCustomValidity('');
+            }
         });
     }
 });

@@ -62,7 +62,7 @@ class ContentModulesManagementTest extends TestCase
             ->assertOk()
             ->assertSee('One minute of attention')
             ->assertSee('A short practice for clearer days.')
-            ->assertSee('More blogs coming soon');
+            ->assertDontSee('More blogs coming soon');
     }
 
     public function test_visible_gallery_photo_appears_on_public_page(): void

@@ -29,7 +29,9 @@
             <div class="detail-item"><span>Name</span><strong>{{ $message->name }}</strong></div>
             <div class="detail-item"><span>Email</span><strong>{{ $message->email }}</strong></div>
             <div class="detail-item"><span>Phone</span><strong>{{ $message->phone ?: '—' }}</strong></div>
-            <div class="detail-item"><span>Topic</span><strong>{{ $message->topic }}</strong></div>
+            <div class="detail-item"><span>City</span><strong>{{ $message->city ?: '—' }}</strong></div>
+            <div class="detail-item"><span>Area of interest</span><strong>{{ $message->topic }}</strong></div>
+            <div class="detail-item"><span>Preferred mode</span><strong>{{ $message->preferred_mode ?: '—' }}</strong></div>
             <div class="detail-item"><span>Submitted</span><strong>{{ $message->created_at?->format('d M Y, h:i A') }}</strong></div>
             <div class="detail-item"><span>Status</span><strong>{{ $message->is_read ? 'Read' : 'New' }}</strong></div>
         </div>
