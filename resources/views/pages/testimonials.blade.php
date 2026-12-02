@@ -6,6 +6,171 @@
 
 @push('styles')
 @vite('resources/css/pages/testimonials.css')
+<style>
+    .reflection-marquee {
+        position: relative;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        overflow: hidden;
+    }
+
+    .reflection-marquee__viewport {
+        overflow: hidden;
+        mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+
+    .reflection-marquee__track {
+        display: flex;
+        width: max-content;
+        gap: 0;
+        animation: reflection-marquee-scroll 42s linear infinite;
+        will-change: transform;
+    }
+
+    .reflection-marquee:hover .reflection-marquee__track,
+    .reflection-marquee:focus-within .reflection-marquee__track {
+        animation-play-state: paused;
+    }
+
+    .reflection-marquee__group {
+        display: flex;
+        gap: 14px;
+        padding-right: 14px;
+    }
+
+    .reflection-marquee .reflection-card {
+        flex: 0 0 auto;
+        width: min(280px, 78vw);
+        min-height: 0;
+        height: auto;
+        padding: 18px 18px 16px;
+        border-radius: 18px;
+    }
+
+    .reflection-marquee .reflection-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .reflection-marquee .reflection-card-mark {
+        font-size: 42px;
+    }
+
+    .reflection-marquee .reflection-card-badge {
+        padding: 4px 8px;
+        font-size: 9px;
+    }
+
+    .reflection-marquee .reflection-card-quote {
+        margin: 0 0 14px;
+        font-size: 15px;
+        line-height: 1.45;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .reflection-marquee .reflection-card-footer {
+        padding-top: 12px;
+        gap: 10px;
+    }
+
+    .reflection-marquee .reflection-card-avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 11px;
+    }
+
+    @keyframes reflection-marquee-scroll {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .reflection-marquee__track {
+            animation: none;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            width: 100%;
+            padding: 0 4vw 8px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .reflection-marquee__group:last-child {
+            display: none;
+        }
+
+        .reflection-marquee .reflection-card {
+            scroll-snap-align: start;
+        }
+
+        .reflections-share {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 18px 18px 16px;
+            background: rgba(255, 255, 255, .96);
+            border: 1px dashed #d5e2cb;
+            border-radius: 18px;
+            box-shadow: 0 10px 28px rgba(46, 74, 38, .05);
+        }
+
+        .reflections-share__mark {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            color: #fff;
+            background: linear-gradient(135deg, #215731, #2d7542 55%, #80a947);
+            font-size: 14px;
+        }
+
+        .reflections-share__copy p {
+            margin: 0 0 8px;
+            color: #425740;
+            font-size: 13.5px;
+            line-height: 1.55;
+        }
+
+        .reflections-share__copy strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #24392a;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .reflections-heading {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    }
+</style>
+@endpush
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const marquee = document.querySelector('[data-reflection-marquee]');
+        const track = document.querySelector('[data-reflection-track]');
+        if (! marquee || ! track) {
+            return;
+        }
+
+        const groups = track.querySelectorAll('.reflection-marquee__group');
+        if (groups.length < 2) {
+            return;
+        }
+
+        // Keep speed readable even with few/many cards.
+        const cardCount = groups[0].querySelectorAll('.reflection-card').length;
+        const duration = Math.max(28, Math.min(70, cardCount * 8));
+        track.style.animationDuration = `${duration}s`;
+    });
+</script>
 @endpush
 
 @section('content')
@@ -104,8 +269,19 @@
                 <div>
                     <p class="section-kicker">Participant reflections</p>
                     <h2>Genuine stories, shared with care</h2>
+                    <p class="reflections-heading__note">We only publish written and video testimonials with participant consent. We do not invent stories or guarantee transformation outcomes.</p>
                 </div>
-                <p>We only publish written and video testimonials with participant consent. We do not invent stories or guarantee transformation outcomes.</p>
+
+                <aside class="reflections-share">
+                    <span class="reflections-share__mark" aria-hidden="true">✦</span>
+                    <div class="reflections-share__copy">
+                        <p>Have you attended a session? We would love to hear about your experience.</p>
+                        <strong>Submit Your Testimonial</strong>
+                        <a href="{{ route('contact') }}" class="text-link">
+                            Connect with us <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </aside>
             </header>
 
             @if ($testimonials->isEmpty())
@@ -119,88 +295,59 @@
                             Genuine participant experiences will appear here once shared with consent.
                             Your journey may encourage someone else to take their first step towards personal growth.
                         </p>
-
-                        <div class="reflection-feature-footer">
-                            <span></span>
-                            <small>
-                                Have you attended a session?<br>
-                                We would love to hear about your experience.
-                            </small>
-                        </div>
                     </article>
-
-                    <div class="reflection-aside reveal">
-                        <div class="reflection-seal">
-                            <span aria-hidden="true">✦</span>
-                            <strong>Consent-first<br>storytelling</strong>
-                        </div>
-
-                        <p>
-                            Share Your Experience — submit a reflection after a session, workshop or consultation with Dr. Anubha Patel.
-                        </p>
-
-                        <a href="{{ route('contact') }}" class="text-link">
-                            Submit Your Testimonial
-                            <span aria-hidden="true">→</span>
-                        </a>
-                    </div>
                 </div>
             @else
-                <div class="reflection-cards">
-                    @foreach ($testimonials as $testimonial)
-                        @php
-                            $nameParts = preg_split('/\s+/', trim((string) $testimonial->learner_name)) ?: [];
-                            $initials = collect($nameParts)
-                                ->filter()
-                                ->take(2)
-                                ->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))
-                                ->implode('');
-                        @endphp
-                        <article class="reflection-card reveal">
-                            <div class="reflection-card-top">
-                                <span class="reflection-card-mark" aria-hidden="true">“</span>
-                                <span class="reflection-card-badge">Participant story</span>
-                            </div>
-                            <p class="reflection-card-quote">{{ $testimonial->quote }}</p>
-                            <div class="reflection-card-footer">
-                                @if ($testimonial->photo_url)
-                                    <img
-                                        class="reflection-card-avatar reflection-card-avatar--photo"
-                                        src="{{ $testimonial->photo_url }}"
-                                        alt="{{ $testimonial->learner_name }}"
-                                        width="44"
-                                        height="44"
-                                        loading="lazy"
-                                    >
-                                @else
-                                    <span class="reflection-card-avatar" aria-hidden="true">{{ $initials !== '' ? $initials : 'AP' }}</span>
-                                @endif
-                                <div class="reflection-card-identity">
-                                    <strong>{{ $testimonial->learner_name }}</strong>
-                                    @if ($testimonial->program_or_role)
-                                        <span>{{ $testimonial->program_or_role }}</span>
-                                    @endif
-                                </div>
-                            </div>
-                        </article>
-                    @endforeach
+                @php
+                    $reflectionSlides = $testimonials->values();
+                @endphp
 
-                    @if ($testimonials->count() < 6)
-                        <article class="reflection-card reflection-card--coming reveal">
-                            <div class="reflection-card-top">
-                                <span class="reflection-card-mark" aria-hidden="true">“</span>
-                                <span class="reflection-card-badge">Share yours</span>
-                            </div>
-                            <p class="reflection-card-quote">Have you attended a session, workshop or consultation? We would love to hear about your experience.</p>
-                            <div class="reflection-card-footer">
-                                <span class="reflection-card-avatar" aria-hidden="true">✦</span>
-                                <div class="reflection-card-identity">
-                                    <strong>Submit Your Testimonial</strong>
-                                    <span><a href="{{ route('contact') }}">Connect with us</a></span>
+                <div class="reflection-marquee" data-reflection-marquee>
+                    <div class="reflection-marquee__viewport">
+                        <div class="reflection-marquee__track" data-reflection-track>
+                            @foreach ([1, 2] as $loopCopy)
+                                <div class="reflection-marquee__group" @if ($loopCopy === 2) aria-hidden="true" @endif>
+                                    @foreach ($reflectionSlides as $testimonial)
+                                        @php
+                                            $nameParts = preg_split('/\s+/', trim((string) $testimonial->learner_name)) ?: [];
+                                            $initials = collect($nameParts)
+                                                ->filter()
+                                                ->take(2)
+                                                ->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))
+                                                ->implode('');
+                                        @endphp
+                                        <article class="reflection-card">
+                                            <div class="reflection-card-top">
+                                                <span class="reflection-card-mark" aria-hidden="true">“</span>
+                                                <span class="reflection-card-badge">Participant story</span>
+                                            </div>
+                                            <p class="reflection-card-quote">{{ \Illuminate\Support\Str::limit($testimonial->quote, 160) }}</p>
+                                            <div class="reflection-card-footer">
+                                                @if ($testimonial->photo_url)
+                                                    <img
+                                                        class="reflection-card-avatar reflection-card-avatar--photo"
+                                                        src="{{ $testimonial->photo_url }}"
+                                                        alt="{{ $testimonial->learner_name }}"
+                                                        width="36"
+                                                        height="36"
+                                                        loading="lazy"
+                                                    >
+                                                @else
+                                                    <span class="reflection-card-avatar" aria-hidden="true">{{ $initials !== '' ? $initials : 'AP' }}</span>
+                                                @endif
+                                                <div class="reflection-card-identity">
+                                                    <strong>{{ $testimonial->learner_name }}</strong>
+                                                    @if ($testimonial->program_or_role)
+                                                        <span>{{ $testimonial->program_or_role }}</span>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </article>
+                                    @endforeach
                                 </div>
-                            </div>
-                        </article>
-                    @endif
+                            @endforeach
+                        </div>
+                    </div>
                 </div>
             @endif
 

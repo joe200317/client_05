@@ -80,7 +80,7 @@
                     @if ($featuredPost)
                         @php
                             $featuredTheme = \App\Support\BlogCategoryTheme::resolve($featuredPost->category);
-                            // Featured visual always uses local asset — never S3 cover uploads.
+                            // Header visual stays the local brand image; article covers are separate.
                             $featuredCoverUrl = asset('images/home-blogs-reflection.webp');
                         @endphp
                         <article class="blogs-hero-feature">
