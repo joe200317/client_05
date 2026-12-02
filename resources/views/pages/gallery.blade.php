@@ -10,23 +10,24 @@
 
 @section('content')
     @php
+        // Hero collage always uses local public/images — never S3/DB uploads.
         $heroFrames = [
             [
-                'src' => optional($photos->get(0))->image_url ?: asset('images/gallery-moment-growth.jpg'),
-                'title' => optional($photos->get(0))->title ?: 'Shared growth',
-                'caption' => optional($photos->get(0))->description ?: 'Community & change',
+                'src' => asset('images/gallery-moment-growth.jpg'),
+                'title' => 'Shared growth',
+                'caption' => 'Community & change',
                 'position' => 'back',
             ],
             [
-                'src' => optional($photos->get(1))->image_url ?: asset('images/gallery-moment-focus.jpg'),
-                'title' => optional($photos->get(1))->title ?: 'Focused learning',
-                'caption' => optional($photos->get(1))->description ?: 'Training moments',
+                'src' => asset('images/gallery-moment-focus.jpg'),
+                'title' => 'Focused learning',
+                'caption' => 'Training moments',
                 'position' => 'mid',
             ],
             [
-                'src' => optional($photos->get(2))->image_url ?: asset('images/gallery-moment-meditation.png'),
-                'title' => optional($photos->get(2))->title ?: 'Mindful gatherings',
-                'caption' => optional($photos->get(2))->description ?: 'Workshops & reflection',
+                'src' => asset('images/gallery-moment-meditation.png'),
+                'title' => 'Mindful gatherings',
+                'caption' => 'Workshops & reflection',
                 'position' => 'front',
             ],
         ];

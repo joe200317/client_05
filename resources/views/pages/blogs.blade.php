@@ -7,9 +7,37 @@
 @push('styles')
     @vite('resources/css/pages/blogs.css')
     <style>
-        /* overflow-x:hidden on body breaks position:sticky for the themes rail */
+        /*
+         * Native sticky themes rail (no JS fixed/pin toggle = no flicker).
+         * overflow-x:hidden on html/body breaks position:sticky — use clip instead.
+         */
         html, body {
-            overflow-x: visible;
+            overflow-x: clip;
+        }
+
+        @media (min-width: 981px) {
+            .blogs-insights-layout {
+                align-items: stretch;
+            }
+
+            .blogs-themes-rail {
+                align-self: stretch;
+                min-height: 0;
+            }
+
+            .blogs-themes-rail__sticky {
+                position: sticky;
+                top: 20px;
+                max-height: calc(100vh - 40px);
+            }
+
+            .blogs-themes-list {
+                height: auto;
+            }
+
+            .blogs-theme-item {
+                flex: 0 0 auto;
+            }
         }
     </style>
 @endpush
@@ -52,7 +80,8 @@
                     @if ($featuredPost)
                         @php
                             $featuredTheme = \App\Support\BlogCategoryTheme::resolve($featuredPost->category);
-                            $featuredCoverUrl = $featuredPost->cover_image_url ?: asset('images/home-blogs-reflection.webp');
+                            // Featured visual always uses local asset — never S3 cover uploads.
+                            $featuredCoverUrl = asset('images/home-blogs-reflection.webp');
                         @endphp
                         <article class="blogs-hero-feature">
                             <div class="blogs-hero-feature__media">
@@ -216,8 +245,6 @@
             const cards = Array.from(document.querySelectorAll('#blogs-grid .blog-card'));
             const status = document.getElementById('blogs-filter-status');
             const emptyFilter = document.getElementById('blogs-empty-filter');
-            const rail = document.querySelector('.blogs-themes-rail');
-            const stickyPanel = document.querySelector('.blogs-themes-rail__sticky');
 
             if (filters.length && cards.length) {
                 const applyFilter = (filter) => {
@@ -249,44 +276,6 @@
                 filters.forEach((item) => {
                     item.addEventListener('click', () => applyFilter(item.dataset.filter || 'all'));
                 });
-            }
-
-            // Reliable sticky for themes rail on desktop only
-            if (rail && stickyPanel) {
-                const desktopQuery = window.matchMedia('(min-width: 981px)');
-
-                const clearThemesRail = () => {
-                    stickyPanel.classList.remove('is-fixed', 'is-pinned-bottom');
-                    stickyPanel.style.width = '';
-                    stickyPanel.style.left = '';
-                    stickyPanel.style.top = '';
-                };
-
-                const syncThemesRail = () => {
-                    if (! desktopQuery.matches) {
-                        clearThemesRail();
-                        return;
-                    }
-
-                    const railRect = rail.getBoundingClientRect();
-                    const panelHeight = stickyPanel.offsetHeight;
-                    const offset = 20;
-
-                    clearThemesRail();
-
-                    if (railRect.top <= offset && railRect.bottom > panelHeight + offset) {
-                        stickyPanel.classList.add('is-fixed');
-                        stickyPanel.style.width = `${rail.offsetWidth}px`;
-                        stickyPanel.style.left = `${railRect.left}px`;
-                    } else if (railRect.bottom <= panelHeight + offset && railRect.bottom > 0) {
-                        stickyPanel.classList.add('is-pinned-bottom');
-                    }
-                };
-
-                syncThemesRail();
-                window.addEventListener('scroll', syncThemesRail, { passive: true });
-                window.addEventListener('resize', syncThemesRail);
-                desktopQuery.addEventListener('change', syncThemesRail);
             }
         });
     </script>

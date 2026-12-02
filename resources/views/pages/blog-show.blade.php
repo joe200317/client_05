@@ -41,7 +41,7 @@
                 <article class="blog-show-article reveal">
                     <x-blog-cover
                         class="blog-show-cover"
-                        :image-url="$post->cover_image_url ?: asset('images/home-blogs-reflection.webp')"
+                        :image-url="asset('images/home-blogs-reflection.webp')"
                         :title="$post->title"
                         :category="$post->category"
                         size="featured"
