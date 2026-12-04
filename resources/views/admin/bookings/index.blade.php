@@ -28,11 +28,12 @@
                 <table class="admin-table">
                     <thead>
                         <tr>
-                            <th style="width:22%;">Name</th>
-                            <th style="width:22%;">Program</th>
-                            <th style="width:26%;">Timing</th>
-                            <th style="width:18%;">Received</th>
-                            <th style="width:12%;">Status</th>
+                            <th>Name</th>
+                            <th>Program</th>
+                            <th>Date / Timing</th>
+                            <th>Mode</th>
+                            <th>Received</th>
+                            <th>Status</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -41,9 +42,16 @@
                                 <td>
                                     <strong>{{ $booking->name }}</strong>
                                     <div style="color:var(--text-muted);font-size:12px;margin-top:3px;">{{ $booking->email }}</div>
+                                    @if ($booking->phone)
+                                        <div style="color:var(--text-muted);font-size:12px;margin-top:2px;">{{ $booking->phone }}</div>
+                                    @endif
                                 </td>
                                 <td>{{ $booking->program }}</td>
-                                <td>{{ $booking->timing }}</td>
+                                <td>
+                                    <div>{{ $booking->preferred_date?->format('d M Y') ?: '—' }}</div>
+                                    <div style="color:var(--text-muted);font-size:12px;margin-top:3px;">{{ $booking->timing }}</div>
+                                </td>
+                                <td>{{ $booking->consultation_mode ?: '—' }}</td>
                                 <td>{{ $booking->created_at?->format('d M Y, h:i A') }}</td>
                                 <td><span class="badge">{{ ucfirst($booking->status) }}</span></td>
                             </tr>

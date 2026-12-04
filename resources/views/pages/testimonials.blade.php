@@ -9,43 +9,53 @@
 <style>
     .reflection-marquee {
         position: relative;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .reflection-marquee.is-sliding {
         width: 100vw;
         margin-left: calc(50% - 50vw);
-        overflow: hidden;
     }
 
     .reflection-marquee__viewport {
         overflow: hidden;
-        mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-        -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+
+    .reflection-marquee.is-sliding .reflection-marquee__viewport {
+        mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
     }
 
     .reflection-marquee__track {
         display: flex;
         width: max-content;
-        gap: 0;
-        animation: reflection-marquee-scroll 42s linear infinite;
+        gap: 14px;
         will-change: transform;
     }
 
-    .reflection-marquee:hover .reflection-marquee__track,
-    .reflection-marquee:focus-within .reflection-marquee__track {
-        animation-play-state: paused;
-    }
-
-    .reflection-marquee__group {
-        display: flex;
-        gap: 14px;
-        padding-right: 14px;
+    .reflection-marquee.is-static .reflection-marquee__track {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        transform: none !important;
     }
 
     .reflection-marquee .reflection-card {
         flex: 0 0 auto;
-        width: min(280px, 78vw);
         min-height: 0;
         height: auto;
         padding: 18px 18px 16px;
         border-radius: 18px;
+    }
+
+    .reflection-marquee.is-static .reflection-card {
+        width: min(280px, 78vw);
+    }
+
+    .reflection-marquee.is-sliding .reflection-card {
+        /* JS sets an explicit width so (n-1) cards always fill the viewport. */
+        width: min(320px, 72vw);
     }
 
     .reflection-marquee .reflection-card:hover {
@@ -82,70 +92,23 @@
         font-size: 11px;
     }
 
-    @keyframes reflection-marquee-scroll {
-        from { transform: translateX(0); }
-        to { transform: translateX(-50%); }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-        .reflection-marquee__track {
-            animation: none;
-            flex-wrap: nowrap;
+        .reflection-marquee.is-sliding .reflection-marquee__viewport {
             overflow-x: auto;
-            width: 100%;
             padding: 0 4vw 8px;
             scroll-snap-type: x mandatory;
+            mask-image: none;
+            -webkit-mask-image: none;
         }
 
-        .reflection-marquee__group:last-child {
-            display: none;
-        }
-
-        .reflection-marquee .reflection-card {
+        .reflection-marquee.is-sliding .reflection-card {
             scroll-snap-align: start;
         }
+    }
 
-        .reflections-share {
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            padding: 18px 18px 16px;
-            background: rgba(255, 255, 255, .96);
-            border: 1px dashed #d5e2cb;
-            border-radius: 18px;
-            box-shadow: 0 10px 28px rgba(46, 74, 38, .05);
-        }
-
-        .reflections-share__mark {
-            display: grid;
-            place-items: center;
-            width: 36px;
-            height: 36px;
-            flex-shrink: 0;
-            border-radius: 50%;
-            color: #fff;
-            background: linear-gradient(135deg, #215731, #2d7542 55%, #80a947);
-            font-size: 14px;
-        }
-
-        .reflections-share__copy p {
-            margin: 0 0 8px;
-            color: #425740;
-            font-size: 13.5px;
-            line-height: 1.55;
-        }
-
-        .reflections-share__copy strong {
-            display: block;
-            margin-bottom: 4px;
-            color: #24392a;
-            font-size: 14px;
-        }
-
-        @media (max-width: 900px) {
-            .reflections-heading {
-                grid-template-columns: 1fr !important;
-            }
+    @media (max-width: 900px) {
+        .reflections-heading {
+            grid-template-columns: 1fr !important;
         }
     }
 </style>
@@ -155,20 +118,138 @@
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         const marquee = document.querySelector('[data-reflection-marquee]');
+        const viewport = marquee?.querySelector('.reflection-marquee__viewport');
         const track = document.querySelector('[data-reflection-track]');
-        if (! marquee || ! track) {
+        if (! marquee || ! viewport || ! track) {
             return;
         }
 
-        const groups = track.querySelectorAll('.reflection-marquee__group');
-        if (groups.length < 2) {
+        const cards = () => Array.from(track.querySelectorAll(':scope > .reflection-card'));
+        const cardCount = cards().length;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const speedPxPerSec = 42;
+
+        let offset = 0;
+        let paused = false;
+        let rafId = 0;
+        let lastTs = 0;
+
+        const gap = () => {
+            const styles = window.getComputedStyle(track);
+            return Number.parseFloat(styles.columnGap || styles.gap || '0') || 0;
+        };
+
+        const setStatic = () => {
+            if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = 0;
+            }
+            marquee.classList.remove('is-sliding');
+            marquee.classList.add('is-static');
+            track.style.removeProperty('transform');
+            cards().forEach((card) => card.style.removeProperty('width'));
+        };
+
+        const sizeCardsToFill = () => {
+            const n = cards().length;
+            if (n < 2) {
+                return;
+            }
+
+            const g = gap();
+            const viewportWidth = viewport.clientWidth;
+            // While 1 card exits left, the remaining (n-1) cards must still cover the viewport
+            // so the next card is already entering from the right — no empty strip.
+            const width = Math.max(
+                240,
+                Math.ceil((viewportWidth - (g * Math.max(0, n - 2))) / (n - 1))
+            );
+
+            cards().forEach((card) => {
+                card.style.width = `${width}px`;
+            });
+        };
+
+        const recycleOffscreenCards = () => {
+            const g = gap();
+            let guard = cards().length + 2;
+
+            while (guard-- > 0) {
+                const first = track.firstElementChild;
+                if (! first || ! first.classList.contains('reflection-card')) {
+                    break;
+                }
+
+                const width = first.offsetWidth;
+                // Fully past the left edge — move to the right end (already entering as others leave).
+                if (offset > -width) {
+                    break;
+                }
+
+                track.appendChild(first);
+                offset += width + g;
+            }
+        };
+
+        const tick = (ts) => {
+            if (! lastTs) {
+                lastTs = ts;
+            }
+
+            const dt = Math.min(0.064, (ts - lastTs) / 1000);
+            lastTs = ts;
+
+            if (! paused) {
+                offset -= speedPxPerSec * dt;
+                recycleOffscreenCards();
+                track.style.transform = `translate3d(${offset}px, 0, 0)`;
+            }
+
+            rafId = window.requestAnimationFrame(tick);
+        };
+
+        const startSliding = () => {
+            marquee.classList.remove('is-static');
+            marquee.classList.add('is-sliding');
+            sizeCardsToFill();
+            offset = 0;
+            lastTs = 0;
+            track.style.transform = 'translate3d(0, 0, 0)';
+
+            if (reduceMotion) {
+                return;
+            }
+
+            if (rafId) {
+                cancelAnimationFrame(rafId);
+            }
+            rafId = window.requestAnimationFrame(tick);
+        };
+
+        if (cardCount < 3) {
+            setStatic();
             return;
         }
 
-        // Keep speed readable even with few/many cards.
-        const cardCount = groups[0].querySelectorAll('.reflection-card').length;
-        const duration = Math.max(28, Math.min(70, cardCount * 8));
-        track.style.animationDuration = `${duration}s`;
+        startSliding();
+
+        marquee.addEventListener('mouseenter', () => { paused = true; });
+        marquee.addEventListener('mouseleave', () => { paused = false; });
+        marquee.addEventListener('focusin', () => { paused = true; });
+        marquee.addEventListener('focusout', () => {
+            if (! marquee.contains(document.activeElement)) {
+                paused = false;
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (cardCount < 3) {
+                return;
+            }
+            sizeCardsToFill();
+            offset = 0;
+            track.style.transform = 'translate3d(0, 0, 0)';
+        }, { passive: true });
     });
 </script>
 @endpush
@@ -299,52 +380,53 @@
                 </div>
             @else
                 @php
-                    $reflectionSlides = $testimonials->values();
+                    $reflectionSlides = $testimonials->unique('id')->values();
+                    $canSlideReflections = $reflectionSlides->count() >= 3;
                 @endphp
 
-                <div class="reflection-marquee" data-reflection-marquee>
+                <div
+                    class="reflection-marquee {{ $canSlideReflections ? 'is-sliding' : 'is-static' }}"
+                    data-reflection-marquee
+                    data-card-count="{{ $reflectionSlides->count() }}"
+                >
                     <div class="reflection-marquee__viewport">
                         <div class="reflection-marquee__track" data-reflection-track>
-                            @foreach ([1, 2] as $loopCopy)
-                                <div class="reflection-marquee__group" @if ($loopCopy === 2) aria-hidden="true" @endif>
-                                    @foreach ($reflectionSlides as $testimonial)
-                                        @php
-                                            $nameParts = preg_split('/\s+/', trim((string) $testimonial->learner_name)) ?: [];
-                                            $initials = collect($nameParts)
-                                                ->filter()
-                                                ->take(2)
-                                                ->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))
-                                                ->implode('');
-                                        @endphp
-                                        <article class="reflection-card">
-                                            <div class="reflection-card-top">
-                                                <span class="reflection-card-mark" aria-hidden="true">“</span>
-                                                <span class="reflection-card-badge">Participant story</span>
-                                            </div>
-                                            <p class="reflection-card-quote">{{ \Illuminate\Support\Str::limit($testimonial->quote, 160) }}</p>
-                                            <div class="reflection-card-footer">
-                                                @if ($testimonial->photo_url)
-                                                    <img
-                                                        class="reflection-card-avatar reflection-card-avatar--photo"
-                                                        src="{{ $testimonial->photo_url }}"
-                                                        alt="{{ $testimonial->learner_name }}"
-                                                        width="36"
-                                                        height="36"
-                                                        loading="lazy"
-                                                    >
-                                                @else
-                                                    <span class="reflection-card-avatar" aria-hidden="true">{{ $initials !== '' ? $initials : 'AP' }}</span>
-                                                @endif
-                                                <div class="reflection-card-identity">
-                                                    <strong>{{ $testimonial->learner_name }}</strong>
-                                                    @if ($testimonial->program_or_role)
-                                                        <span>{{ $testimonial->program_or_role }}</span>
-                                                    @endif
-                                                </div>
-                                            </div>
-                                        </article>
-                                    @endforeach
-                                </div>
+                            @foreach ($reflectionSlides as $testimonial)
+                                @php
+                                    $nameParts = preg_split('/\s+/', trim((string) $testimonial->learner_name)) ?: [];
+                                    $initials = collect($nameParts)
+                                        ->filter()
+                                        ->take(2)
+                                        ->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))
+                                        ->implode('');
+                                @endphp
+                                <article class="reflection-card">
+                                    <div class="reflection-card-top">
+                                        <span class="reflection-card-mark" aria-hidden="true">“</span>
+                                        <span class="reflection-card-badge">Participant story</span>
+                                    </div>
+                                    <p class="reflection-card-quote">{{ \Illuminate\Support\Str::limit($testimonial->quote, 160) }}</p>
+                                    <div class="reflection-card-footer">
+                                        @if ($testimonial->photo_url)
+                                            <img
+                                                class="reflection-card-avatar reflection-card-avatar--photo"
+                                                src="{{ $testimonial->photo_url }}"
+                                                alt="{{ $testimonial->learner_name }}"
+                                                width="36"
+                                                height="36"
+                                                loading="lazy"
+                                            >
+                                        @else
+                                            <span class="reflection-card-avatar" aria-hidden="true">{{ $initials !== '' ? $initials : 'AP' }}</span>
+                                        @endif
+                                        <div class="reflection-card-identity">
+                                            <strong>{{ $testimonial->learner_name }}</strong>
+                                            @if ($testimonial->program_or_role)
+                                                <span>{{ $testimonial->program_or_role }}</span>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </article>
                             @endforeach
                         </div>
                     </div>

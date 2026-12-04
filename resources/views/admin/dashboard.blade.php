@@ -123,13 +123,58 @@
     .quick-card__title { font-size: 14.5px; font-weight: 700; margin-bottom: 2px; }
     .quick-card__sub { font-size: 12.5px; color: var(--text-muted); }
 
+    .inbox-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 22px;
+    }
+
+    .inbox-card {
+        background: #fff;
+        border: 1px solid var(--border-soft);
+        border-radius: 20px;
+        padding: 18px 20px 14px;
+        box-shadow: var(--shadow-card);
+    }
+
+    .inbox-card__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .inbox-card__header h2 {
+        margin: 0;
+        font-family: 'Playfair Display', serif;
+        font-size: 20px;
+    }
+
+    .inbox-list { display: grid; gap: 8px; }
+    .inbox-item {
+        display: block;
+        padding: 12px 12px;
+        border-radius: 12px;
+        text-decoration: none;
+        color: inherit;
+        background: #fbfcf9;
+        border: 1px solid #edf2e8;
+    }
+    .inbox-item:hover { border-color: #b7d2b5; background: #f7faf3; }
+    .inbox-item strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .inbox-item span { display: block; color: var(--text-muted); font-size: 12px; line-height: 1.45; }
+    .inbox-empty { margin: 0; color: var(--text-muted); font-size: 13.5px; }
+
     @media (max-width: 1100px) {
         .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 720px) {
         .stats-grid,
-        .quick-grid { grid-template-columns: 1fr; }
+        .quick-grid,
+        .inbox-grid { grid-template-columns: 1fr; }
         .overview-hero { padding: 22px 18px; }
     }
 </style>
@@ -166,6 +211,58 @@
             <div class="stat-card__value">{{ $stats['gallery_total'] }}</div>
             <div class="stat-card__meta">{{ $stats['gallery_visible'] }} visible on /gallery</div>
         </a>
+
+        <a href="{{ route('admin.bookings.index') }}" class="stat-card">
+            <div class="stat-card__label">Session bookings</div>
+            <div class="stat-card__value">{{ $stats['bookings_total'] }}</div>
+            <div class="stat-card__meta">{{ $stats['bookings_new'] }} new requests</div>
+        </a>
+
+        <a href="{{ route('admin.messages.index') }}" class="stat-card">
+            <div class="stat-card__label">Contact messages</div>
+            <div class="stat-card__value">{{ $stats['messages_total'] }}</div>
+            <div class="stat-card__meta">{{ $stats['messages_unread'] }} unread</div>
+        </a>
+    </div>
+
+    <div class="inbox-grid">
+        <div class="inbox-card">
+            <div class="inbox-card__header">
+                <h2>Latest bookings</h2>
+                <a href="{{ route('admin.bookings.index') }}" class="btn-secondary-soft">View all</a>
+            </div>
+            @if ($recentBookings->isEmpty())
+                <p class="inbox-empty">No session bookings yet.</p>
+            @else
+                <div class="inbox-list">
+                    @foreach ($recentBookings as $booking)
+                        <a href="{{ route('admin.bookings.show', $booking) }}" class="inbox-item">
+                            <strong>{{ $booking->name }} · {{ $booking->program }}</strong>
+                            <span>{{ $booking->preferred_date?->format('d M Y') ?: 'No date' }} · {{ $booking->timing }} · {{ ucfirst($booking->status) }}</span>
+                        </a>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+
+        <div class="inbox-card">
+            <div class="inbox-card__header">
+                <h2>Latest messages</h2>
+                <a href="{{ route('admin.messages.index') }}" class="btn-secondary-soft">View all</a>
+            </div>
+            @if ($recentMessages->isEmpty())
+                <p class="inbox-empty">No contact messages yet.</p>
+            @else
+                <div class="inbox-list">
+                    @foreach ($recentMessages as $message)
+                        <a href="{{ route('admin.messages.show', $message) }}" class="inbox-item">
+                            <strong>{{ $message->name }} · {{ $message->topic }}</strong>
+                            <span>{{ $message->preferred_mode ?: 'No mode' }} · {{ $message->created_at?->format('d M Y, h:i A') }}</span>
+                        </a>
+                    @endforeach
+                </div>
+            @endif
+        </div>
     </div>
 
     <div class="quick-grid">

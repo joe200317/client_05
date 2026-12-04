@@ -555,13 +555,20 @@
 
 .reflection-marquee {
     position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.reflection-marquee.is-sliding {
     width: 100vw;
     margin-left: calc(50% - 50vw);
-    overflow: hidden;
 }
 
 .reflection-marquee__viewport {
     overflow: hidden;
+}
+
+.reflection-marquee.is-sliding .reflection-marquee__viewport {
     mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
@@ -569,24 +576,15 @@
 .reflection-marquee__track {
     display: flex;
     width: max-content;
-    animation: reflection-marquee-scroll 42s linear infinite;
+    gap: 14px;
     will-change: transform;
 }
 
-.reflection-marquee:hover .reflection-marquee__track,
-.reflection-marquee:focus-within .reflection-marquee__track {
-    animation-play-state: paused;
-}
-
-.reflection-marquee__group {
-    display: flex;
-    gap: 14px;
-    padding-right: 14px;
-}
-
-@keyframes reflection-marquee-scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+.reflection-marquee.is-static .reflection-marquee__track {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    transform: none !important;
 }
 
 .reflection-card {
@@ -605,11 +603,18 @@
 
 .reflection-marquee .reflection-card {
     flex: 0 0 auto;
-    width: min(280px, 78vw);
     min-height: 0;
     height: auto;
     padding: 18px 18px 16px;
     border-radius: 18px;
+}
+
+.reflection-marquee.is-static .reflection-card {
+    width: min(280px, 78vw);
+}
+
+.reflection-marquee.is-sliding .reflection-card {
+    width: min(320px, 72vw);
 }
 
 .reflection-card:hover {
@@ -685,19 +690,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .reflection-marquee__track {
-        animation: none;
+    .reflection-marquee.is-sliding .reflection-marquee__viewport {
         overflow-x: auto;
-        width: 100%;
         padding: 0 4vw 8px;
         scroll-snap-type: x mandatory;
+        mask-image: none;
+        -webkit-mask-image: none;
     }
 
-    .reflection-marquee__group:last-child {
-        display: none;
-    }
-
-    .reflection-marquee .reflection-card {
+    .reflection-marquee.is-sliding .reflection-card {
         scroll-snap-align: start;
     }
 }
@@ -914,10 +915,6 @@
     .reflection-cards,
     .reflection-layout {
         grid-template-columns: 1fr;
-    }
-
-    .reflection-marquee__track {
-        animation-duration: 32s;
     }
 
     .story-theme-card {

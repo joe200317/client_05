@@ -30,11 +30,12 @@
                 <table class="admin-table">
                     <thead>
                         <tr>
-                            <th style="width:22%;">From</th>
-                            <th style="width:18%;">Topic</th>
-                            <th style="width:30%;">Preview</th>
-                            <th style="width:18%;">Received</th>
-                            <th style="width:12%;">Status</th>
+                            <th>From</th>
+                            <th>Interest</th>
+                            <th>Mode</th>
+                            <th>Preview</th>
+                            <th>Received</th>
+                            <th>Status</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -43,8 +44,12 @@
                                 <td>
                                     <strong>{{ $message->name }}</strong>
                                     <div style="color:var(--text-muted);font-size:12px;margin-top:3px;">{{ $message->email }}</div>
+                                    @if ($message->phone)
+                                        <div style="color:var(--text-muted);font-size:12px;margin-top:2px;">{{ $message->phone }}</div>
+                                    @endif
                                 </td>
                                 <td>{{ $message->topic }}</td>
+                                <td>{{ $message->preferred_mode ?: '—' }}</td>
                                 <td>{{ \Illuminate\Support\Str::limit($message->message, 70) }}</td>
                                 <td>{{ $message->created_at?->format('d M Y, h:i A') }}</td>
                                 <td>

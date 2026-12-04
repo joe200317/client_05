@@ -141,45 +141,23 @@
                         </label>
                         <label>
                             <span>Select Your Area of Interest</span>
-                            <select class="contact-native-select" name="interest" required aria-hidden="true" tabindex="-1">
-                                <option value="">Choose an area</option>
+                            <select name="interest" data-theme-dropdown required>
+                                <option value="" disabled @selected(! old('interest'))>Choose an area</option>
                                 @foreach ($interestOptions as $interest)
                                     <option value="{{ $interest }}" @selected(old('interest') === $interest)>{{ $interest }}</option>
                                 @endforeach
                             </select>
-                            <button class="contact-dropdown" type="button" aria-haspopup="listbox" aria-expanded="false">
-                                <span class="contact-dropdown-value">{{ old('interest') ?: 'Choose an area' }}</span>
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="m7 10 5 5 5-5"/>
-                                </svg>
-                            </button>
-                            <div class="contact-dropdown-menu" role="listbox" aria-label="Select Your Area of Interest">
-                                <button type="button" role="option" data-value="">Choose an area</button>
-                                @foreach ($interestOptions as $interest)
-                                    <button type="button" role="option" data-value="{{ $interest }}">{{ $interest }}</button>
-                                @endforeach
-                            </div>
+                            @error('interest') <span class="contact-field-error">{{ $message }}</span> @enderror
                         </label>
                         <label>
                             <span>Preferred Mode of Consultation</span>
-                            <select class="contact-native-select" name="preferred_mode" required aria-hidden="true" tabindex="-1">
-                                <option value="">Choose a mode</option>
+                            <select name="preferred_mode" data-theme-dropdown required>
+                                <option value="" disabled @selected(! old('preferred_mode'))>Choose a mode</option>
                                 @foreach ($modeOptions as $mode)
                                     <option value="{{ $mode }}" @selected(old('preferred_mode') === $mode)>{{ $mode }}</option>
                                 @endforeach
                             </select>
-                            <button class="contact-dropdown" type="button" aria-haspopup="listbox" aria-expanded="false">
-                                <span class="contact-dropdown-value">{{ old('preferred_mode') ?: 'Choose a mode' }}</span>
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="m7 10 5 5 5-5"/>
-                                </svg>
-                            </button>
-                            <div class="contact-dropdown-menu" role="listbox" aria-label="Preferred Mode of Consultation">
-                                <button type="button" role="option" data-value="">Choose a mode</button>
-                                @foreach ($modeOptions as $mode)
-                                    <button type="button" role="option" data-value="{{ $mode }}">{{ $mode }}</button>
-                                @endforeach
-                            </div>
+                            @error('preferred_mode') <span class="contact-field-error">{{ $message }}</span> @enderror
                         </label>
                     </div>
 
